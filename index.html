@@ -2103,6 +2103,216 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+
+    /* ================= v30 FIRST-CLASS PHONE / MOBILE VIEW ================= */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 98;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+      }
+      [data-theme="dark"] .mobile-bottom-nav {
+        background: rgba(15, 23, 42, 0.95);
+        border-top-color: rgba(51, 65, 85, 0.7);
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+      }
+      .mb-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 5px 4px;
+        border-radius: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 0.16s ease, background 0.16s ease;
+      }
+      .mb-tab .mb-ico { width: 20px; height: 20px; }
+      .mb-tab.active {
+        color: #2563eb;
+        background: rgba(37, 99, 235, 0.08);
+      }
+      [data-theme="dark"] .mb-tab.active {
+        color: #60a5fa;
+        background: rgba(59, 130, 246, 0.14);
+      }
+
+      .site-footer.ckl-footer {
+        padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .workspace, .quiz-page, .reader-page, .articles-page, .catalog-page {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .catalog-page, .articles-page, .reader-page, .quiz-page {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+      }
+      .course-grid, .articles-grid, .gr-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+      }
+      .catalog-toolbar, .articles-controls {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 10px;
+      }
+      .global-search {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .hero-card.ckl-hero {
+        padding: 26px 18px 22px !important;
+        margin-bottom: 24px;
+        border-radius: 14px;
+      }
+      .hero-tag {
+        font-size: 0.74rem !important;
+        padding: 5px 12px !important;
+        max-width: 100%;
+        white-space: normal !important;
+        line-height: 1.45;
+      }
+      .hero-title, [data-ui-lang="en"] .hero-title {
+        font-size: 1.48rem !important;
+        line-height: 1.38 !important;
+        margin: 14px auto 10px !important;
+      }
+      .hero-sub {
+        font-size: 0.9rem !important;
+        margin-bottom: 18px !important;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .hero-btn {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .stat-box { padding: 12px 10px; }
+      .stat-val { font-size: 1.05rem; }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0 12px;
+        height: 56px;
+      }
+      .sidebar {
+        top: 56px;
+        height: calc(100vh - 56px);
+        width: min(86vw, 320px);
+      }
+      .sb-scroll { padding-bottom: 76px; }
+      .workspace {
+        margin-top: 56px;
+        padding: 14px 10px 92px !important;
+      }
+      .md-article {
+        padding: 16px 14px !important;
+        border-radius: 14px;
+      }
+      .art-title {
+        font-size: 1.28rem !important;
+        line-height: 1.45;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+      }
+      .art-meta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .art-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .yt-open, .done-btn {
+        justify-content: center;
+        min-height: 38px;
+        font-size: 0.78rem;
+      }
+      .filter-pills, .quiz-tabs {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .filter-pills::-webkit-scrollbar, .quiz-tabs::-webkit-scrollbar { display: none; }
+      .explain-item {
+        grid-template-columns: 1fr !important;
+        gap: 6px;
+      }
+      .explain-code { flex-wrap: wrap !important; }
+      .md-tbl {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .lesson-test-cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+      }
+      .quiz-q { font-size: 1.06rem; }
+      .q-opt { padding: 12px 14px; font-size: 0.9rem; }
+      .reader-card { padding: 18px 14px; border-radius: 14px; }
+      .articles-hero { padding: 20px 16px; }
+      .site-footer.ckl-footer { padding: 30px 16px 88px; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name { font-size: 0.92rem; }
+      .nav-right { gap: 6px; }
+      .lang-seg-pill .l-seg { padding: 3px 8px; font-size: 0.74rem; }
+      #themeBtn span { display: none; }
+      #themeBtn { padding: 6px 9px; }
+      .prog-badge { font-size: 0.72rem; padding: 3px 8px; }
+      .cb-bar { padding: 8px 10px; gap: 6px; }
+      .cb-dots { display: none; }
+      .cbbtn { padding: 5px 8px; font-size: 0.75rem; }
+      .ckl-card-banner { height: 94px; }
+      .c-card-body { padding: 16px; }
+    }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -2283,6 +2493,26 @@
 
     <div class="quiz-card" id="quizCard"></div>
   </section>
+
+  <!-- ================= MOBILE APP BOTTOM NAVIGATION (<= 960px) ================= -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="mb-tab active" data-nav="catalog">
+      <svg class="mb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span id="mbHome">ទំព័រដើម</span>
+    </button>
+    <button type="button" class="mb-tab" data-nav="courses">
+      <svg class="mb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span id="mbCourses">វគ្គសិក្សា</span>
+    </button>
+    <button type="button" class="mb-tab" data-nav="articles">
+      <svg class="mb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span id="mbArticles">អត្ថបទ</span>
+    </button>
+    <button type="button" class="mb-tab" data-nav="quiz">
+      <svg class="mb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span id="mbQuiz">តេស្ត</span>
+    </button>
+  </nav>
 
   <footer id="siteFooter" class="site-footer ckl-footer">
     <div class="ckl-bg-grid" aria-hidden="true"></div>
@@ -8001,6 +8231,10 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("ftCourses").textContent = d.navCourses;
       document.getElementById("ftArticles").textContent = d.navArticles;
       document.getElementById("ftQuiz").textContent = d.navQuiz;
+      const mbH = document.getElementById("mbHome"); if (mbH) mbH.textContent = d.navHome;
+      const mbC = document.getElementById("mbCourses"); if (mbC) mbC.textContent = d.navCourses;
+      const mbA = document.getElementById("mbArticles"); if (mbA) mbA.textContent = d.navArticles;
+      const mbQ = document.getElementById("mbQuiz"); if (mbQ) mbQ.textContent = d.navQuiz;
 
       updateSidebarHeader();
       syncSidebar();
@@ -8031,7 +8265,7 @@ function executeMySqlScript(sqlSrc) {
     }
 
     function syncNavTabs(viewName) {
-      document.querySelectorAll("#topNavTabs .nav-tab").forEach((b) => {
+      document.querySelectorAll("#topNavTabs .nav-tab, #mobileBottomNav .mb-tab").forEach((b) => {
         const nav = b.dataset.nav;
         const active = (nav === "catalog" && viewName === "catalog") ||
           (nav === "articles" && (viewName === "articles" || viewName === "article")) ||
@@ -8968,7 +9202,7 @@ function executeMySqlScript(sqlSrc) {
     document.getElementById("prevBtn").addEventListener("click", () => showPage((state.idx[state.course] || 0) - 1, true));
     document.getElementById("nextBtn").addEventListener("click", () => showPage((state.idx[state.course] || 0) + 1, true));
 
-    document.querySelectorAll("#topNavTabs .nav-tab, [data-footer-nav]").forEach((btn) => {
+    document.querySelectorAll("#topNavTabs .nav-tab, #mobileBottomNav .mb-tab, [data-footer-nav]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const dest = btn.dataset.nav || btn.dataset.footerNav;
         if (dest === "articles") setView("articles");
