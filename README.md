@@ -2,7 +2,7 @@
 
 វេបសាយបណ្ណាល័យសិក្សាសរសេរកូដ **ភាសាខ្មែរ (A–Z → Advanced)** ជាមួយ Code Runner ផ្ទាល់លើ Browser, Visual Execution Flow, ការពន្យល់កូដម្តងមួយបន្ទាត់ និងប្រព័ន្ធធ្វើតេស្ត (Quiz Center)។
 
-## វគ្គសិក្សាទាំង ១០ (សរុប 518 មេរៀន & 96 សំណួរតេស្ត)
+## វគ្គសិក្សាទាំង ១១ (សរុប 558 មេរៀន & 106 សំណួរតេស្ត)
 
 | វគ្គសិក្សា | ចំនួនមេរៀន | តេស្ត | ឯកសារមេរៀន Markdown |
 | --- | :---: | :---: | --- |
@@ -14,6 +14,7 @@
 | **Node.js & Express.js Backend** | 36 | 10 | [NodeJS_A_to_Z_Full.md](docs/NodeJS_A_to_Z_Full.md) |
 | **Next.js 16 + MongoDB Full-Stack** | 30 | 10 | [NextJS_A_to_Z_Full.md](docs/NextJS_A_to_Z_Full.md) |
 | **Angular + TypeScript** | 73 | 10 | [Angular_A_to_Z_Full.md](docs/Angular_A_to_Z_Full.md) |
+| **PHP 8 A–Z & Advanced Backend** | 40 | 10 | [PHP_A_to_Z_Full.md](docs/PHP_A_to_Z_Full.md) |
 | **ABA PayWay & KHQR Integration** | 20 | 10 | [PayWay_KHQR_A_to_Z_Full.md](docs/PayWay_KHQR_A_to_Z_Full.md) |
 | **Full-Stack POS (MongoDB + C# + Angular)** | 15 | 6 | [FullStack_Mongo_CSharp_Angular.md](docs/FullStack_Mongo_CSharp_Angular.md) |
 
