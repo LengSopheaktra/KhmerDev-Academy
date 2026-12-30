@@ -1551,6 +1551,433 @@
       .hero-card { padding: 24px 20px; }
       .catalog-page { padding: 16px 14px 40px; }
     }
+
+    /* ================= CODEKHMERLEARNING DESIGN SYSTEM (v26) ================= */
+    :root {
+      --bg: #f8fafc;
+      --card: rgba(255, 255, 255, 0.88);
+      --sidebar: #ffffff;
+      --surface: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --tfd: #2563eb;
+      --tfd-hover: #1d4ed8;
+      --tfd-soft: rgba(59, 130, 246, 0.08);
+      --tfd-border: rgba(59, 130, 246, 0.24);
+      --ckl-accent: #3b82f6;
+      --ckl-highlight: #2563eb;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.86);
+      --sidebar: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --tfd: #3b82f6;
+      --tfd-hover: #2563eb;
+      --tfd-soft: rgba(59, 130, 246, 0.14);
+      --tfd-border: rgba(59, 130, 246, 0.32);
+      --ckl-accent: #3b82f6;
+      --ckl-highlight: #60a5fa;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.32);
+    }
+
+    body {
+      font-family: "Kantumruy Pro", "Plus Jakarta Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* Glassmorphic Fixed Navbar (CodeKhmerLearning style) */
+    .navbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    [data-theme="dark"] .navbar {
+      background: rgba(15, 23, 42, 0.94);
+      border-bottom-color: rgba(51, 65, 85, 0.6);
+    }
+    .brand-mark {
+      background: linear-gradient(135deg, #2563eb, #3b82f6) !important;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+    .logo-code { color: #2563eb; font-weight: 800; }
+    [data-theme="dark"] .logo-code { color: #60a5fa; }
+    .logo-khmer { color: #0f172a; font-weight: 700; }
+    [data-theme="dark"] .logo-khmer { color: #f1f5f9; }
+
+    .nav-tab {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    .nav-tab:hover { color: #2563eb; background: rgba(37, 99, 235, 0.06); }
+    [data-theme="dark"] .nav-tab:hover { color: #60a5fa; background: rgba(59, 130, 246, 0.12); }
+    .nav-tab.active {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.08);
+      border-color: transparent;
+    }
+    [data-theme="dark"] .nav-tab.active {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.16);
+    }
+
+    .lang-seg-pill .l-seg.active { background: #2563eb; color: #fff; }
+    [data-theme="dark"] .lang-seg-pill .l-seg.active { background: #3b82f6; }
+
+    /* Centered 1200px Portal Container */
+    .catalog-page, .articles-page, .footer-inner {
+      max-width: 1200px;
+    }
+
+    /* Animated 60px Subtle Grid & Gradient Orbs (CodeKhmerLearning signature) */
+    @keyframes cklGridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(60px, 60px); }
+    }
+    @keyframes cklOrbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -20px) scale(1.06); }
+    }
+    .ckl-bg-grid {
+      position: absolute;
+      inset: -60px;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: cklGridMove 20s linear infinite;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .ckl-bg-grid {
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    }
+    .ckl-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.14;
+      pointer-events: none;
+      animation: cklOrbFloat 12s ease-in-out infinite;
+    }
+    .ckl-bg-orb.orb-1 { width: 340px; height: 340px; background: #3b82f6; top: -90px; left: -80px; }
+    .ckl-bg-orb.orb-2 { width: 300px; height: 300px; background: #8b5cf6; bottom: -90px; right: -60px; animation-delay: -5s; }
+
+    /* CodeKhmerLearning Centered Hero Section */
+    .hero-card.ckl-hero {
+      grid-template-columns: 1fr !important;
+      text-align: center;
+      padding: 48px 34px 36px !important;
+      margin-bottom: 38px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .hero-card.ckl-hero {
+      background: rgba(15, 23, 42, 0.85) !important;
+      border-color: #334155 !important;
+    }
+    .ckl-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      border-radius: 100px !important;
+      padding: 6px 18px !important;
+      background: rgba(59, 130, 246, 0.08) !important;
+      border: 1px solid rgba(59, 130, 246, 0.22) !important;
+      color: #2563eb !important;
+      font-weight: 600;
+    }
+    [data-theme="dark"] .hero-tag {
+      background: rgba(59, 130, 246, 0.12) !important;
+      border-color: rgba(59, 130, 246, 0.32) !important;
+      color: #60a5fa !important;
+    }
+    .hero-title {
+      font-size: clamp(1.85rem, 3.8vw, 3.1rem) !important;
+      font-weight: 800;
+      line-height: 1.3 !important;
+      margin: 18px auto 14px;
+      color: var(--text) !important;
+    }
+    .tfd-accent { color: var(--ckl-highlight) !important; }
+    .hero-sub {
+      font-size: 1.03rem !important;
+      line-height: 1.75;
+      color: var(--muted) !important;
+      max-width: 640px !important;
+      margin: 0 auto 26px !important;
+    }
+    .hero-actions {
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .hero-btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .hero-btn.main {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border: 1px solid #2563eb !important;
+    }
+    .hero-btn.main:hover {
+      background: #1d4ed8 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    }
+    .hero-btn.sec {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+    .hero-btn.sec:hover {
+      border-color: #2563eb !important;
+      color: #2563eb !important;
+      transform: translateY(-2px);
+    }
+    [data-theme="dark"] .hero-btn.sec {
+      background: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    [data-theme="dark"] .hero-btn.sec:hover {
+      border-color: #60a5fa !important;
+      color: #60a5fa !important;
+    }
+
+    /* Feature / Stat Glass Grid right inside Hero */
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 14px 0 0 !important;
+      gap: 14px !important;
+    }
+    @media (max-width: 820px) { .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(10px);
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .stat-box:hover { transform: translateY(-3px); border-color: #93c5fd !important; }
+    [data-theme="dark"] .stat-box {
+      background: rgba(30, 41, 59, 0.82) !important;
+      border-color: #334155 !important;
+    }
+    [data-theme="dark"] .stat-box:hover { border-color: #3b82f6 !important; }
+    .stat-val { color: var(--ckl-highlight) !important; font-weight: 800; }
+
+    /* Search & Rounded 100px Filter Pills */
+    .global-search {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="dark"] .global-search { background: rgba(30, 41, 59, 0.9); border-color: #334155; }
+    .global-search:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
+    .filter-pill {
+      border-radius: 100px !important;
+      padding: 7px 18px !important;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    [data-theme="dark"] .filter-pill { background: rgba(30, 41, 59, 0.9); border-color: #334155; }
+    .filter-pill:hover { border-color: #3b82f6; color: #3b82f6; }
+    .filter-pill.active { background: #3b82f6 !important; border-color: #3b82f6 !important; color: #ffffff !important; }
+
+    /* CodeKhmerLearning Signature Course Cards (Glass Banner + Free Badge + Solid Blue CTA) */
+    .course-grid {
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 24px;
+    }
+    .c-card.ckl-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.28s ease;
+    }
+    [data-theme="dark"] .c-card.ckl-card {
+      background: rgba(30, 41, 59, 0.86);
+      border-color: #334155;
+    }
+    .c-card.ckl-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+      transform: translateY(-4px);
+    }
+    [data-theme="dark"] .c-card.ckl-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.32);
+    }
+    .ckl-card-banner {
+      position: relative;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--c-bg) 0%, rgba(59, 130, 246, 0.06) 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    [data-theme="dark"] .ckl-card-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(59, 130, 246, 0.14) 100%);
+    }
+    .ckl-card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+      transition: transform 0.45s ease;
+    }
+    .ckl-card-icon .ico-lg svg { width: 32px; height: 32px; }
+    .c-card.ckl-card:hover .ckl-card-icon { transform: scale(1.08); }
+    .ckl-free-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .ckl-free-badge {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .c-card-title { font-size: 1.1rem; font-weight: 700; }
+    .c-bar-fill { background: #3b82f6; }
+    .c-open-btn {
+      background: #3b82f6 !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 8px;
+      font-weight: 600;
+      padding: 10px 14px;
+      transition: all 0.2s ease;
+    }
+    .c-open-btn:hover, .c-card.ckl-card:hover .c-open-btn {
+      background: #2563eb !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .c-card[data-open-course="nextjs"] .c-open-btn {
+      color: #ffffff !important;
+    }
+    .c-quiz-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .c-quiz-btn:hover { border-color: #3b82f6; color: #3b82f6; }
+
+    /* Articles Portal & Cards in CodeKhmerLearning Style */
+    .articles-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      background-image: linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    [data-theme="dark"] .articles-hero { background-color: rgba(30, 41, 59, 0.85); }
+    .art-card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .art-card:hover { border-color: #3b82f6; box-shadow: var(--shadow-md); }
+    .art-cat-pill { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+    [data-theme="dark"] .art-cat-pill { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    .art-read-link { color: var(--ckl-highlight); }
+
+    /* Footer with Animated Grid & Gradient Underlines (CodeKhmerLearning signature) */
+    .site-footer.ckl-footer {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 48px 24px 32px;
+      margin-top: 56px;
+    }
+    .ckl-footer-grid {
+      position: relative;
+      z-index: 2;
+      display: grid !important;
+      grid-template-columns: 1.4fr 0.9fr 1.4fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .ckl-footer-grid { grid-template-columns: 1fr; } }
+    .ckl-footer-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 16px;
+      position: relative;
+      display: inline-block;
+    }
+    .ckl-footer-heading::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 2rem;
+      height: 3px;
+      background: linear-gradient(to right, #3b82f6, #8b5cf6);
+      border-radius: 2px;
+    }
+    .ckl-footer-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin: 0 0 10px; }
+    .ckl-footer-copy { color: var(--muted); font-size: 0.8rem; opacity: 0.85; }
+    .ckl-footer-col { flex-direction: column; align-items: flex-start; gap: 8px; }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -1561,7 +1988,7 @@
         <span class="brand-mark">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </span>
-        <span class="brand-name">KhmerDev Academy</span>
+        <span class="brand-name"><span class="logo-code">KhmerDev</span> <span class="logo-khmer">Academy</span></span>
       </button>
 
       <nav id="topNavTabs" class="nav-links-group" aria-label="Main navigation">
@@ -1592,8 +2019,11 @@
 
   <!-- ================= 1. HOME / ALL COURSES PORTAL ================= -->
   <main id="catalogView" class="catalog-page">
-    <section class="hero-card">
-      <div>
+    <section class="hero-card ckl-hero">
+      <div class="ckl-bg-grid" aria-hidden="true"></div>
+      <div class="ckl-bg-orb orb-1" aria-hidden="true"></div>
+      <div class="ckl-bg-orb orb-2" aria-hidden="true"></div>
+      <div class="ckl-hero-inner">
         <span id="heroTagTxt" class="hero-tag">បណ្តុះបណ្តាល Full-Stack Developer • Khmer &amp; English UI</span>
         <h1 id="heroTitleHtml" class="hero-title">រៀនសរសេរកូដ និងអនុវត្តផ្ទាល់ <span class="tfd-accent">កម្រិតអាជីព Full-Stack</span></h1>
         <p id="heroSubTxt" class="hero-sub">វេទិកាសិក្សាឥតគិតថ្លៃ៖ មេរៀន A–Z អត្ថបទបច្ចេកទេស ប្រអប់ Run កូដផ្ទាល់លើ Web និងតេស្តសមត្ថភាព។</p>
@@ -1735,19 +2165,30 @@
     <div class="quiz-card" id="quizCard"></div>
   </section>
 
-  <footer id="siteFooter" class="site-footer">
-    <div class="footer-inner">
+  <footer id="siteFooter" class="site-footer ckl-footer">
+    <div class="ckl-bg-grid" aria-hidden="true"></div>
+    <div class="footer-inner ckl-footer-grid">
       <div>
-        <strong style="color:var(--text);">KhmerDev Academy</strong> &middot; <span id="footerTagline">នាំយកបច្ចេកវិទ្យា Full-Stack សម្រាប់អ្នកសិក្សាកម្ពុជា</span>
+        <h4 class="ckl-footer-heading"><span class="logo-code">KhmerDev</span> <span class="logo-khmer">Academy</span></h4>
+        <p id="footerTagline" class="ckl-footer-desc">នាំយកបច្ចេកវិទ្យា Full-Stack សម្រាប់អ្នកសិក្សាកម្ពុជា</p>
+        <div class="ckl-footer-copy">&copy; 2026 KhmerDev Academy &middot; Built in Cambodia</div>
       </div>
-      <div class="footer-links">
-        <button type="button" data-footer-nav="catalog" id="ftHome">ទំព័រដើម</button>
-        <button type="button" data-footer-nav="courses" id="ftCourses">វគ្គសិក្សា</button>
-        <button type="button" data-footer-nav="articles" id="ftArticles">អត្ថបទ</button>
-        <button type="button" data-footer-nav="quiz" id="ftQuiz">ធ្វើតេស្ត</button>
-        <a href="https://github.com/LengSopheaktra/KhmerDev-Academy" target="_blank">GitHub ↗</a>
+      <div>
+        <h4 class="ckl-footer-heading">តំណភ្ជាប់រហ័ស</h4>
+        <div class="footer-links ckl-footer-col">
+          <button type="button" data-footer-nav="catalog" id="ftHome">ទំព័រដើម</button>
+          <button type="button" data-footer-nav="courses" id="ftCourses">វគ្គសិក្សា</button>
+          <button type="button" data-footer-nav="articles" id="ftArticles">អត្ថបទ</button>
+          <button type="button" data-footer-nav="quiz" id="ftQuiz">ធ្វើតេស្ត</button>
+        </div>
       </div>
-      <div>&copy; 2026 KhmerDev Academy &middot; Built in Cambodia</div>
+      <div>
+        <h4 class="ckl-footer-heading">បច្ចេកវិទ្យា &amp; GitHub</h4>
+        <p class="ckl-footer-desc">HTML5, CSS3, JavaScript, React, C#, Python, MySQL, MongoDB, Node, Next.js, Angular, PHP, Laravel, Git, JWT &amp; ABA PayWay KHQR</p>
+        <div class="footer-links">
+          <a href="https://github.com/LengSopheaktra/KhmerDev-Academy" target="_blank">GitHub Repository ↗</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -7650,11 +8091,15 @@ function executeMySqlScript(sqlSrc) {
         const cLvl = isEn ? (COURSE_EN[m.id]?.level || m.level) : m.level;
 
         return `
-          <article class="c-card" data-open-course="${m.id}" style="--c-accent:${accent}; --c-bg:${bgTint};">
+          <article class="c-card ckl-card" data-open-course="${m.id}" style="--c-accent:${accent}; --c-bg:${bgTint};">
+            <div class="ckl-card-banner">
+              <div class="ckl-card-icon"><span class="ico-lg">${DEV_SVGS[m.id] || escHtml(m.code)}</span></div>
+              <span class="ckl-free-badge">${isEn ? "Free" : "ឥតគិតថ្លៃ"}</span>
+            </div>
             <div class="c-card-body">
-              <div class="c-card-top">
-                <div class="c-monogram"><span class="ico-lg">${DEV_SVGS[m.id] || escHtml(m.code)}</span></div>
+              <div class="c-card-top" style="margin-bottom:8px;">
                 <span class="c-level">${escHtml(cLvl)}</span>
+                <span class="c-level" style="background:transparent;padding:0;">${cObj.total} ${t("lessonsWord")}</span>
               </div>
               <h3 class="c-card-title">${escHtml(cTitle)}</h3>
               <p class="c-card-desc">${escHtml(cSub)}</p>
@@ -7668,7 +8113,7 @@ function executeMySqlScript(sqlSrc) {
               </div>
 
               <div class="c-card-foot">
-                <button type="button" class="c-open-btn" data-open-course="${m.id}">${t("startLearn")} →</button>
+                <button type="button" class="c-open-btn" data-open-course="${m.id}">👉 ${t("startLearn")}</button>
                 <button type="button" class="c-quiz-btn" data-quiz-course="${m.id}">${t("takeTest")}</button>
               </div>
             </div>
