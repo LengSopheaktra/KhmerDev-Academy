@@ -2081,6 +2081,28 @@
       justify-content: center;
     }
     .ft-tech-ico svg { width: 17px; height: 17px; }
+
+    /* Strict Sidebar Header Containment (No text overflow outside frame) */
+    .sb-course-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+    }
+    #sbCourseTitle {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #sbCourseTotal {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -7859,6 +7881,24 @@ function executeMySqlScript(sqlSrc) {
       }
     };
 
+    const SIDEBAR_SHORT_NAMES = {
+      km: {
+        js: "មេរៀន JavaScript", htmlcss: "មេរៀន HTML5 & CSS3", react: "មេរៀន React.js",
+        cpp: "មេរៀន C++", cs: "មេរៀន C# .NET", py: "មេរៀន Python",
+        mysql: "មេរៀន MySQL", mongo: "មេរៀន MongoDB", nodejs: "មេរៀន Node.js",
+        nextjs: "មេរៀន Next.js", ng: "មេរៀន Angular", php: "មេរៀន PHP 8",
+        laravel: "មេរៀន Laravel 12", git: "មេរៀន Git & GitHub", jwt: "មេរៀន JWT Security",
+        payway: "មេរៀន PayWay KHQR", fs: "Full-Stack POS"
+      },
+      en: {
+        js: "JavaScript", htmlcss: "HTML5 & CSS3", react: "React.js",
+        cpp: "C++", cs: "C# .NET", py: "Python",
+        mysql: "MySQL", mongo: "MongoDB", nodejs: "Node.js",
+        nextjs: "Next.js", ng: "Angular", php: "PHP 8",
+        laravel: "Laravel 12", git: "Git & GitHub", jwt: "JWT Security",
+        payway: "PayWay KHQR", fs: "Full-Stack POS"
+      }
+    };
     const COURSE_TRACK = {
       js: "frontend", htmlcss: "frontend", react: "frontend", ng: "frontend",
       cpp: "backend", cs: "backend", py: "backend", nodejs: "backend", php: "backend", laravel: "backend",
@@ -7962,6 +8002,7 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("ftArticles").textContent = d.navArticles;
       document.getElementById("ftQuiz").textContent = d.navQuiz;
 
+      updateSidebarHeader();
       syncSidebar();
       if (state.view === "catalog") renderCatalog();
       else if (state.view === "articles") renderArticles();
@@ -7981,7 +8022,12 @@ function executeMySqlScript(sqlSrc) {
       const inLesson = state.view === "lesson";
       const showSidebar = inLesson && state.sidebarOpen;
       document.body.classList.toggle("sidebar-closed", !showSidebar);
-      if (sidebarLeftOpenBtn) sidebarLeftOpenBtn.classList.toggle("hidden", !inLesson || state.sidebarOpen);
+      if (sidebarLeftOpenBtn) {
+        sidebarLeftOpenBtn.classList.toggle("hidden", !inLesson);
+        sidebarLeftOpenBtn.innerHTML = state.sidebarOpen ? DEV_SVGS.close : DEV_SVGS.menu;
+        sidebarLeftOpenBtn.title = state.sidebarOpen ? t("closeMenu") : t("openMenu");
+        sidebarLeftOpenBtn.setAttribute("aria-label", state.sidebarOpen ? t("closeMenu") : t("openMenu"));
+      }
     }
 
     function syncNavTabs(viewName) {
@@ -8554,11 +8600,20 @@ function executeMySqlScript(sqlSrc) {
       doneBtn.innerHTML = curDone ? `${DEV_SVGS.check} <span>${escHtml(t("markedDone"))}</span>` : escHtml(t("markDone"));
     }
 
+    function updateSidebarHeader() {
+      const cKey = state.course;
+      const cObj = COURSES[cKey];
+      if (!cObj) return;
+      const lang = state.uiLang === "en" ? "en" : "km";
+      const shortName = SIDEBAR_SHORT_NAMES[lang]?.[cKey] || cObj.name;
+      document.getElementById("sbCourseTitle").textContent = shortName;
+      document.getElementById("sbCourseTotal").textContent = `${cObj.total} ${t("lessonsWord")}`;
+    }
+
     function renderSidebarForCourse() {
       const cKey = state.course;
       const cObj = COURSES[cKey];
-      document.getElementById("sbCourseTitle").textContent = cObj.name;
-      document.getElementById("sbCourseTotal").textContent = cObj.total + " មេរៀន";
+      updateSidebarHeader();
       document.getElementById("sbScroll").innerHTML = cObj.sidebar;
       document.getElementById("searchInput").value = "";
 
@@ -8858,7 +8913,7 @@ function executeMySqlScript(sqlSrc) {
 
     if (sidebarLeftOpenBtn) {
       sidebarLeftOpenBtn.addEventListener("click", () => {
-        state.sidebarOpen = true;
+        state.sidebarOpen = !state.sidebarOpen;
         save();
         syncSidebar();
       });
