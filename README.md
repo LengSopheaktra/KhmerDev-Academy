@@ -2,7 +2,7 @@
 
 វេបសាយបណ្ណាល័យសិក្សាសរសេរកូដ **ភាសាខ្មែរ (A–Z → Advanced)** ជាមួយ Code Runner ផ្ទាល់លើ Browser, Visual Execution Flow, ការពន្យល់កូដម្តងមួយបន្ទាត់ និងប្រព័ន្ធធ្វើតេស្ត (Quiz Center)។
 
-## វគ្គសិក្សាទាំង ៨ (សរុប 462 មេរៀន & 76 សំណួរតេស្ត)
+## វគ្គសិក្សាទាំង ៩ (សរុប 498 មេរៀន & 86 សំណួរតេស្ត)
 
 | វគ្គសិក្សា | ចំនួនមេរៀន | តេស្ត | ឯកសារមេរៀន Markdown |
 | --- | :---: | :---: | --- |
@@ -11,6 +11,7 @@
 | **C# .NET & ASP.NET Web API** | 65 | 10 | [CSharp_A_to_Z_Full.md](docs/CSharp_A_to_Z_Full.md) |
 | **Python A–Z & AI/FastAPI** | 90 | 10 | [Python_A_to_Z_Full.md](docs/Python_A_to_Z_Full.md) |
 | **MongoDB NoSQL Database** | 28 | 10 | [MongoDB_A_to_Z_Full.md](docs/MongoDB_A_to_Z_Full.md) |
+| **Node.js & Express.js Backend** | 36 | 10 | [NodeJS_A_to_Z_Full.md](docs/NodeJS_A_to_Z_Full.md) |
 | **Next.js 16 + MongoDB Full-Stack** | 30 | 10 | [NextJS_A_to_Z_Full.md](docs/NextJS_A_to_Z_Full.md) |
 | **Angular + TypeScript** | 73 | 10 | [Angular_A_to_Z_Full.md](docs/Angular_A_to_Z_Full.md) |
 | **Full-Stack POS (MongoDB + C# + Angular)** | 15 | 6 | [FullStack_Mongo_CSharp_Angular.md](docs/FullStack_Mongo_CSharp_Angular.md) |
