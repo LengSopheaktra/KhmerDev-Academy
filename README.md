@@ -2,7 +2,7 @@
 
 វេបសាយបណ្ណាល័យសិក្សាសរសេរកូដ **ភាសាខ្មែរ (A–Z → Advanced)** ជាមួយ Code Runner ផ្ទាល់លើ Browser, Visual Execution Flow, ការពន្យល់កូដម្តងមួយបន្ទាត់ និងប្រព័ន្ធធ្វើតេស្ត (Quiz Center)។
 
-## វគ្គសិក្សាទាំង ១១ (សរុប 558 មេរៀន & 106 សំណួរតេស្ត)
+## វគ្គសិក្សាទាំង ១២ (សរុប 593 មេរៀន & 116 សំណួរតេស្ត)
 
 | វគ្គសិក្សា | ចំនួនមេរៀន | តេស្ត | ឯកសារមេរៀន Markdown |
 | --- | :---: | :---: | --- |
@@ -10,6 +10,7 @@
 | **C++ A–Z & OOP + Modern STL** | 66 | 10 | [Cpp_A_to_Z_Full.md](docs/Cpp_A_to_Z_Full.md) |
 | **C# .NET & ASP.NET Web API** | 65 | 10 | [CSharp_A_to_Z_Full.md](docs/CSharp_A_to_Z_Full.md) |
 | **Python A–Z & AI/FastAPI** | 90 | 10 | [Python_A_to_Z_Full.md](docs/Python_A_to_Z_Full.md) |
+| **MySQL Relational DB A–Z** | 35 | 10 | [MySQL_A_to_Z_Full.md](docs/MySQL_A_to_Z_Full.md) |
 | **MongoDB NoSQL Database** | 28 | 10 | [MongoDB_A_to_Z_Full.md](docs/MongoDB_A_to_Z_Full.md) |
 | **Node.js & Express.js Backend** | 36 | 10 | [NodeJS_A_to_Z_Full.md](docs/NodeJS_A_to_Z_Full.md) |
 | **Next.js 16 + MongoDB Full-Stack** | 30 | 10 | [NextJS_A_to_Z_Full.md](docs/NextJS_A_to_Z_Full.md) |
