@@ -958,6 +958,93 @@
     }
 
 
+
+    /* ================= FULL-WIDTH EXPANSION & SINGLE-LINE UI POLISH (v18) ================= */
+    .catalog-page { max-width: 1480px; }
+    .quiz-page { max-width: 1120px; }
+    .course-grid { grid-template-columns: repeat(auto-fill, minmax(385px, 1fr)); }
+    .hero-card { grid-template-columns: 1.55fr 1fr; }
+
+    .sidebar { width: 356px; }
+    .workspace {
+      margin-left: 356px;
+      padding: 28px 34px 96px;
+    }
+    body.sidebar-closed .workspace {
+      margin-left: 0;
+      padding: 26px 36px 96px;
+    }
+    .md-article {
+      max-width: 1140px;
+      width: 100%;
+      transition: max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1), padding 0.24s;
+    }
+    body.sidebar-closed .md-article {
+      max-width: min(1680px, 100%);
+      width: 100%;
+    }
+    @media (max-width: 960px) {
+      .sidebar { width: 320px; }
+      body.sidebar-closed .workspace { padding: 20px 14px 80px; }
+    }
+
+    /* Prevent unwanted 2-line wraps on titles, badges, buttons, sidebar & flow cards */
+    .brand-name, .course-select, .hero-tag, .stat-val, .stat-lbl,
+    .pill, .yt-open, .done-btn, .hero-btn, .q-tab, .c-level,
+    .c-open-btn, .c-quiz-btn, .c-prog-row span, .p-dir,
+    .sb-course-hdr span, .sb-link, .part-cnt, .nav-ts,
+    .cb-btns, .cbbtn, .ln-pill, .vf-title, .vf-badge,
+    .md-tbl th {
+      white-space: nowrap;
+    }
+    .course-select { max-width: 300px; }
+    .cb-bar, .cb-btns { flex-wrap: nowrap; }
+    .cb-btns, .cbbtn, .ln-pill { flex-shrink: 0; }
+    .c-card-title, .p-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Single-line Sidebar rows */
+    .part-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .nav-item { align-items: center; }
+    .nav-txt {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* Single-row Execution Flow & Line-by-line Code Meanings */
+    .vf-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .vf-row::-webkit-scrollbar { height: 5px; }
+    .vf-row::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 999px; }
+    .vf-step { flex: 1 0 auto; min-width: 170px; }
+    .explain-item { grid-template-columns: minmax(260px, 40%) 1fr; }
+    .explain-code { flex-wrap: nowrap; min-width: 0; }
+    .explain-code code {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      word-break: normal;
+      display: block;
+      min-width: 0;
+    }
+    @media (max-width: 720px) {
+      .vf-row { flex-wrap: wrap; }
+      .explain-item { grid-template-columns: 1fr; }
+      .explain-code { flex-wrap: wrap; }
+      .explain-code code { white-space: normal; word-break: break-word; }
+      .c-card-title { white-space: normal; }
+    }
+
     /* ================= ABA PAYWAY KHQR POPUP MODAL ================= */
     .pw-backdrop {
       position: fixed; inset: 0; z-index: 999;
