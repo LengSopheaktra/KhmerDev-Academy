@@ -1273,6 +1273,284 @@
     @media (max-width: 960px) { .nav-links-group { display: none; } }
 
     .hidden { display: none !important; }
+
+    /* ================= NOOBIE GMK 2027 ULTRA-CLEAN DESIGN SYSTEM (v25) ================= */
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --sidebar: #ffffff;
+      --surface: #f0f2f5;
+      --border: #dde1e7;
+      --text: #12151b;
+      --muted: #5f6777;
+      --tfd: #6d28d9;
+      --tfd-hover: #5b21b6;
+      --tfd-soft: rgba(109, 40, 217, 0.10);
+      --tfd-border: rgba(109, 40, 217, 0.24);
+      --shadow-sm: 0 1px 2px rgba(18, 21, 27, 0.04);
+      --shadow-md: 0 10px 28px rgba(18, 21, 27, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0a0a14;
+      --card: #13132a;
+      --sidebar: #13132a;
+      --surface: #1b1b38;
+      --border: #2a2a4a;
+      --text: #f1f5f9;
+      --muted: #949db4;
+      --tfd: #7c3aed;
+      --tfd-hover: #6d28d9;
+      --tfd-soft: rgba(124, 58, 237, 0.20);
+      --tfd-border: rgba(124, 58, 237, 0.34);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Khmer First-Class Typography: line-height 1.8 & zero negative letter-spacing on Khmer */
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    .hero-title, .c-card-title, .art-card-title, .sec-heading, .md-article h1, .art-title, .reader-title {
+      letter-spacing: 0 !important;
+      line-height: 1.48;
+    }
+
+    /* Calm Minimal Header & 2-Segment Language Toggle */
+    .navbar {
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-mark {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+      border-radius: 10px;
+    }
+    .nav-tab {
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 8px;
+    }
+    .nav-tab.active {
+      color: var(--tfd);
+      background: var(--tfd-soft);
+      border-color: transparent;
+    }
+    .lang-seg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px !important;
+      border-radius: 999px !important;
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .lang-seg-pill .l-seg {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.3;
+      transition: all 0.16s ease;
+    }
+    .lang-seg-pill .l-seg.active {
+      background: var(--tfd);
+      color: #ffffff;
+    }
+
+    /* Calm Centered 1180px Portal Grid (--max: 1180px like Noobie GMK) */
+    .catalog-page, .articles-page, .footer-inner {
+      max-width: 1180px;
+    }
+    .catalog-page { padding: 24px 24px 48px; }
+    .hero-card {
+      border-radius: 20px;
+      padding: 36px 38px;
+      margin-bottom: 34px;
+      gap: 28px;
+      background-color: var(--card) !important;
+      background-image: radial-gradient(560px 240px at 88% 0%, rgba(109, 40, 217, 0.08), transparent 72%) !important;
+      background-size: 100% 100% !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .hero-card {
+      background-image: radial-gradient(620px 280px at 88% 0%, rgba(124, 58, 237, 0.22), transparent 72%) !important;
+      border-color: var(--border) !important;
+    }
+    .hero-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      margin: 12px 0 10px;
+    }
+    .hero-sub {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      max-width: 540px;
+    }
+    .hero-stats {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px;
+      padding: 16px;
+      gap: 10px;
+    }
+    .stat-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: none;
+    }
+
+    /* Section Headers & Track Filters */
+    .sec-head { margin-bottom: 16px; }
+    .sec-heading { font-size: 1.25rem; font-weight: 800; }
+    .filter-pills { gap: 8px; margin-bottom: 22px; }
+    .filter-pill {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--card);
+    }
+
+    /* Decluttered Course Grid: 3 airy columns, clamped 2-line descriptions, calm action buttons */
+    .course-grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .c-card {
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .c-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tfd);
+      box-shadow: var(--shadow-md);
+    }
+    .c-card-body { padding: 22px; }
+    .c-card-top { margin-bottom: 12px; }
+    .c-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--c-bg);
+    }
+    .c-level {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .c-card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .c-card-desc {
+      font-size: 0.85rem;
+      line-height: 1.68;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.85em;
+    }
+    .c-prog-wrap { margin-bottom: 14px; }
+    .c-prog-row { font-size: 0.76rem; font-weight: 600; margin-bottom: 6px; }
+    .c-bar-bg { height: 6px; }
+    .c-bar-fill { background: var(--tfd); }
+    .c-card-foot {
+      padding-top: 14px;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .c-open-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .c-card:hover .c-open-btn, .c-open-btn:hover {
+      background: var(--tfd) !important;
+      color: #ffffff !important;
+      border-color: var(--tfd) !important;
+    }
+    [data-theme="dark"] .c-card[data-open-course="nextjs"] .c-open-btn {
+      color: var(--text) !important;
+    }
+    [data-theme="dark"] .c-card[data-open-course="nextjs"]:hover .c-open-btn {
+      color: #ffffff !important;
+    }
+    .c-quiz-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .c-quiz-btn:hover {
+      border-color: var(--tfd);
+      color: var(--tfd);
+    }
+
+    /* Decluttered Articles Cards */
+    .articles-hero {
+      background-image: radial-gradient(500px 200px at 88% 0%, var(--tfd-soft), transparent 72%);
+      border-radius: 20px;
+    }
+    .articles-grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .art-card {
+      border-radius: 16px;
+      padding: 22px;
+      gap: 14px;
+    }
+    .art-card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .art-card-sum {
+      font-size: 0.85rem;
+      line-height: 1.68;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Clean Quiz Card & Lesson Reader Polish */
+    .quiz-card {
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .md-article p, .md-article li { line-height: 1.82; }
+    .site-footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+    }
+    @media (max-width: 640px) {
+      .hero-card { padding: 24px 20px; }
+      .catalog-page { padding: 16px 14px 40px; }
+    }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -1307,7 +1585,7 @@
 
     <div class="nav-right">
       <span id="progBadge" class="prog-badge hidden">0 / 0</span>
-      <button type="button" id="langToggleBtn" class="nav-btn lang-btn" title="Switch Khmer / English UI">English</button>
+      <button type="button" id="langToggleBtn" class="nav-btn lang-seg-pill" title="Switch Khmer / English UI"><span class="l-seg km active">ខ្មែរ</span><span class="l-seg en">EN</span></button>
       <button type="button" id="themeBtn" class="nav-btn" title="Toggle Dark/Light"></button>
     </div>
   </header>
@@ -7101,7 +7379,11 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("tabArticles").textContent = d.navArticles;
       document.getElementById("tabQuiz").textContent = d.navQuiz;
       document.getElementById("backCatalogTxt").textContent = d.allCoursesBtn;
-      document.getElementById("langToggleBtn").textContent = d.langSwitchBtn;
+      const ltBtn = document.getElementById("langToggleBtn");
+      if (ltBtn) {
+        ltBtn.querySelector(".l-seg.km")?.classList.toggle("active", lang === "km");
+        ltBtn.querySelector(".l-seg.en")?.classList.toggle("active", lang === "en");
+      }
 
       document.getElementById("heroTagTxt").textContent = d.heroTag;
       document.getElementById("heroTitleHtml").innerHTML = d.heroTitleHtml;
@@ -7227,7 +7509,7 @@ function executeMySqlScript(sqlSrc) {
           </div>
           <div>
             <div class="art-tags" style="margin-bottom:10px;">
-              ${a.tags.map((tg) => `<span class="art-tag">${escHtml(tg)}</span>`).join("")}
+              ${a.tags.slice(0, 2).map((tg) => `<span class="art-tag">${escHtml(tg)}</span>`).join("")}
             </div>
             <div class="art-card-foot">
               <span class="art-read-link">${t("readArticleLink")}</span>
@@ -7369,7 +7651,6 @@ function executeMySqlScript(sqlSrc) {
 
         return `
           <article class="c-card" data-open-course="${m.id}" style="--c-accent:${accent}; --c-bg:${bgTint};">
-            <div class="c-card-stripe"></div>
             <div class="c-card-body">
               <div class="c-card-top">
                 <div class="c-monogram"><span class="ico-lg">${DEV_SVGS[m.id] || escHtml(m.code)}</span></div>
@@ -7380,14 +7661,14 @@ function executeMySqlScript(sqlSrc) {
 
               <div class="c-prog-wrap">
                 <div class="c-prog-row">
-                  <span>${doneCnt} / ${cObj.total} ${t("lessonsWord")} (${pct}%)</span>
-                  <span>${bestQuiz !== undefined ? "Quiz: " + bestQuiz + "%" : (COURSE_QUIZZES[m.id]?.length || 0) + " " + t("questionsWord")}</span>
+                  <span>${doneCnt} / ${cObj.total} ${t("lessonsWord")}</span>
+                  <span>${bestQuiz !== undefined ? "Quiz " + bestQuiz + "%" : pct + "%"}</span>
                 </div>
                 <div class="c-bar-bg"><div class="c-bar-fill" style="width:${pct}%"></div></div>
               </div>
 
               <div class="c-card-foot">
-                <button type="button" class="c-open-btn" data-open-course="${m.id}">${t("startLearn")} (${cObj.total}) →</button>
+                <button type="button" class="c-open-btn" data-open-course="${m.id}">${t("startLearn")} →</button>
                 <button type="button" class="c-quiz-btn" data-quiz-course="${m.id}">${t("takeTest")}</button>
               </div>
             </div>
