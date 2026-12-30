@@ -3,324 +3,470 @@
 
 ---
 
-## ផ្នែកទី ១៖ ស្ថាបត្យកម្ម Full-Stack & Local MongoDB Setup (#1–#3)
+## ជំហានទី ១៖ ចាប់ផ្តើមពី ០ & រៀបចំ MongoDB (#1–#3)
 
-### មេរៀនទី ១ — រចនាសម្ព័ន្ធគម្រោង Full-Stack ទាំង ៣ ស្រទាប់ (MongoDB + C# API + Angular)
+### មេរៀនទី ១ — ចាប់ផ្តើមពី ០៖ តើ Angular, C# និង MongoDB ភ្ជាប់គ្នារបៀបណា?
 
-សូមស្វាគមន៍មកកាន់មេរៀនអនុវត្ត **Full-Stack Web Developer ពិតប្រាកដនៅលើម៉ាស៊ីនផ្ទាល់ខ្លួន (Localhost)**!
-គម្រោងពេញលេញរបស់យើងនៅក្នុងថត `C:\Users\Leng Sopheaktra\Downloads\FullStack_POS_Local` ភ្ជាប់បច្ចេកវិទ្យាទាំង ៣ ដែលអ្នកបានរៀនចូលគ្នាជាប្រព័ន្ធ **POS ហាងកាហ្វេ (V.Y-Cafe)**៖
+បើអ្នកចេះ **MongoDB**, **C#** និង **Angular** កម្រិតល្មមៗដាច់ដោយឡែកពីគ្នា ហើយឆ្ងល់ថា *«តើគេយកទាំង ៣ ហ្នឹងមកផ្គុំចូលគ្នាជា Web App មួយយ៉ាងដូចម្តេច?»* — មេរៀនទាំង ១៥ នេះនឹងបង្ហាញអ្នកពី **លេខ ០ រហូតដល់ចេញជារូបរាង POS ពេញលេញ**!
+
+សូមស្រមៃប្រៀបធៀបដូច **ហាងកាហ្វេមួយ**៖
+- **1. Angular Frontend (`http://localhost:4200`):** គឺជា **តុម៉ឺនុយ និងអេក្រង់គិតលុយ** ដែលភ្ញៀវ/បុគ្គលិកចុចមើល។ (**ចំណាំ៖ Angular មិនអាចភ្ជាប់ទៅ MongoDB ផ្ទាល់បានទេ!** ព្រោះវារត់ក្នុង Browser — បើដាក់ Password DB ក្នុង Angular គេលួចអស់!)
+- **2. C# ASP.NET Web API (`http://localhost:5155`):** គឺជា **អ្នកកណ្តាល (ស្ពានភ្ជាប់)**។ Angular ផ្ញើសំណើ HTTP (`GET / POST / DELETE`) មក C# ➔ រួច C# យកទិន្នន័យពី MongoDB ទៅឱ្យ Angular វិញជា **JSON**។
+- **3. MongoDB (`mongodb://127.0.0.1:27017`):** គឺជា **ឃ្លាំងស្តុកទិន្នន័យ** (`categories`, `products`, `orders`) នៅខាងក្រោយគេបង្អស់។
 
 ```mermaid
 flowchart LR
-  A["Angular Frontend (localhost:4200)"] --> B["C# Web API (localhost:5155)"]
-  B --> C["MongoDB Local (127.0.0.1:27017 / vy_pos_local)"]
+  A["Angular UI (localhost:4200)"] -- "HTTP JSON (fetch / HttpClient)" --> B["C# Web API (localhost:5155)"]
+  B -- "MongoDB.Driver (C# Driver)" --> C["MongoDB Local (127.0.0.1:27017)"]
 ```
-
-| ស្រទាប់ (Layer) | បច្ចេកវិទ្យា | Port លើ Localhost | តួនាទីសំខាន់ |
-| :--- | :--- | :--- | :--- |
-| **1. Database** | **MongoDB 9.0 + Compass** | `127.0.0.1:27017` | រក្សាទុក Collections (`categories`, `products`, `orders`) |
-| **2. Backend API** | **C# .NET 9 ASP.NET Core** | `http://localhost:5155` | ទទួលសំណើ HTTP (`GET/POST/PUT/DELETE`), គណនាលុយ, កាត់ស្តុកក្នុង MongoDB |
-| **3. Frontend UI** | **Angular 22 Standalone** | `http://localhost:4200` | បង្ហាញម៉ឺនុយ កន្ត្រកទិញទំនិញ Form បន្ថែមទំនិញ និងបោះវិក្កយបត្រ |
 
 ```javascript
-// ផែនទី URL ទាំង 3 ស្រទាប់ពេលដំណើរការលើម៉ាស៊ីនផ្ទាល់ខ្លួន (Localhost)
-const localArchitecture = {
-  mongodbUri: "mongodb://127.0.0.1:27017",
-  database: "vy_pos_local",
-  csharpBackendApi: "http://localhost:5155/api",
-  angularFrontend: "http://localhost:4200"
-};
+// សាកល្បងមើលលំហូរ 3 ស្រទាប់ភ្ជាប់គ្នា (Angular -> C# API -> MongoDB)
+function simulateThreeLayers(requestUrl) {
+  // ស្រទាប់ទី 3: ទិន្នន័យក្នុង MongoDB
+  const mongoDb = [
+    { id: "67a1", proname: "Oreo Frappe", price: 4.20 },
+    { id: "67a2", proname: "Iced Latte", price: 2.50 }
+  ];
 
-console.log("ប្រព័ន្ធ Full-Stack Local:", localArchitecture);
+  // ស្រទាប់ទី 2: C# Controller ទទួល GET ហើយបោះ JSON
+  console.log("[2. C# API] ទទួលសំណើ:", requestUrl);
+  const jsonResponse = { success: true, data: mongoDb };
+
+  // ស្រទាប់ទី 1: Angular HttpClient.get().subscribe(...) ទទួលយកទៅបង្ហាញ
+  console.log("[1. Angular] ទទួលបានផលិតផលចំនួន:", jsonResponse.data.length);
+  jsonResponse.data.forEach((p) => console.log("   -> Card:", p.proname, "$" + p.price));
+}
+
+simulateThreeLayers("GET http://localhost:5155/api/product");
 ```
 
-### មេរៀនទី ២ — ផ្ទៀងផ្ទាត់ MongoDB Local Service & បើកមើលទិន្នន័យក្នុង MongoDB Compass
+### មេរៀនទី ២ — រៀបចំ Database ដំបូងក្នុង MongoDB (បង្កើត Collection & ទិន្នន័យគំរូ)
 
-នៅលើកុំព្យូទ័ររបស់អ្នក ម៉ាស៊ីន **MongoDB Server 9.0** កំពុងដំណើរការស្រាប់ជា Windows Service (`Automatic`) នៅលើ Port `27017`!
-1. បើកកម្មវិធី **MongoDB Compass** លើ Desktop របស់អ្នក
-2. ចុច **New Connection** ➔ បំពេញ `mongodb://127.0.0.1:27017` ➔ ចុច **Connect**
-3. ពេល Backend C# ចាប់ផ្តើម Run វានឹងបង្កើត Database ឈ្មោះ **`vy_pos_local`** ព្រមជាមួយ `categories` និង `products` ឱ្យអ្នកមើលឃើញក្នុង Compass ដោយស្វ័យប្រវត្តិ!
+**ជំហានដំបូងគេបង្អស់ (Step 1):** ត្រូវមាន Database និងទិន្នន័យសិន!
+នៅលើម៉ាស៊ីនអ្នក បើក **MongoDB Compass** រួចភ្ជាប់ទៅ `mongodb://127.0.0.1:27017`៖
+1. បង្កើត Database ឈ្មោះ **`vy_pos_local`**
+2. បង្កើត Collections ២ ដំបូងគឺ **`categories`** និង **`products`**
+3. បញ្ចូល Document គំរូ ២–៣ មុខ (អ្នកក៏អាចប្រើ `insertMany` ក្នុង mongosh ខាងក្រោមបានដែរ!)។
+
+> [!TIP] ចំណុចសំខាន់សម្រាប់ការភ្ជាប់ជាមួយ C# & Angular
+> ត្រូវចាំឈ្មោះ **Field** ឱ្យច្បាស់ (ឧ. `proname`, `price`, `discount`, `cateId`, `stock`) ព្រោះពេលបង្កើត Class ក្នុង C# និង Interface ក្នុង Angular យើងត្រូវប្រើឈ្មោះដូចគ្នា!
 
 ```javascript
-const compassConnection = {
-  uri: "mongodb://127.0.0.1:27017",
-  db: "vy_pos_local",
-  collections: ["categories", "products", "orders"]
-};
-console.log("បិទភ្ជាប់ URI នេះក្នុង MongoDB Compass:", compassConnection.uri);
-console.log("Collections ទាំង 3:", compassConnection.collections.join(", "));
+use vy_pos_local
+db.categories.insertMany([
+  { _id: "cat_1", catename: "Coffee", catecode: "CF" },
+  { _id: "cat_2", catename: "Frappe", catecode: "FR" }
+])
+db.products.insertMany([
+  { _id: "prod_1", cateId: "cat_2", proname: "Oreo Frappe", price: 4.20, discount: 10, stock: 30 },
+  { _id: "prod_2", cateId: "cat_1", proname: "Iced Latte", price: 2.50, discount: 0, stock: 50 }
+])
+db.products.find()
 ```
 
-### មេរៀនទី ៣ — ការបង្កើតគម្រោង Backend C# Web API និងដំឡើង MongoDB.Driver
+### មេរៀនទី ៣ — តេស្ត Query MongoDB (Filter តាមប្រភេទ & កាត់ស្តុក $inc) មុនសរសេរ C#
 
-របៀបបង្កើតគម្រោង Backend C# ASP.NET Core Web API ដោយប្រើ Terminal៖
+មុននឹងបង្កើត API ក្នុង C# អ្នកគួរយល់ Query ទាំង ២ ដែល C# នឹងប្រើញឹកញាប់បំផុតលើ MongoDB៖
+1. **ច្រោះទំនិញតាមប្រភេទ (`find({ cateId: ... })`):** ពេលភ្ញៀវចុចប៊ូតុង *Frappe* លើ Angular
+2. **កាត់ស្តុកដោយសុវត្ថិភាព (`$inc: { stock: -qty }`):** ពេលភ្ញៀវគិតលុយ Checkout ទិញ 2 កែវ។
+
+```javascript
+use vy_pos_local
+db.products.insertMany([
+  { _id: "prod_1", cateId: "cat_2", proname: "Oreo Frappe", price: 4.20, discount: 10, stock: 30 },
+  { _id: "prod_2", cateId: "cat_1", proname: "Iced Latte", price: 2.50, discount: 0, stock: 50 }
+])
+db.products.updateOne({ _id: "prod_1" }, { $inc: { stock: -2 } })
+db.products.find({ cateId: "cat_2" }, { _id: true, proname: true, price: true, stock: true })
+```
+
+---
+
+## ជំហានទី ២៖ បង្កើត C# Backend ភ្ជាប់ MongoDB ពី ០ (#4–#8)
+
+### មេរៀនទី ៤ — បង្កើត Project C# Web API ថ្មីពី ០ & ដំឡើង MongoDB.Driver
+
+ឥឡូវមកផ្នែក **Backend C#** វិញ! បើក Terminal ក្នុង Folder គម្រោងរបស់អ្នក រួចវាយតាមលំដាប់៖
 ```powershell
+mkdir FullStack_POS
+cd FullStack_POS
 dotnet new webapi -n BackendApi --no-https --use-controllers
 cd BackendApi
 dotnet add package MongoDB.Driver
 ```
-រួចកំណត់ Connection String ក្នុង `appsettings.json`:
+បន្ទាប់មក បើកឯកសារ `BackendApi/appsettings.json` ហើយដាក់ Connection String MongoDB ចូល៖
 ```json
-"MongoDbSettings": {
-  "ConnectionString": "mongodb://127.0.0.1:27017",
-  "DatabaseName": "vy_pos_local"
-}
-```
-
-```javascript
-const backendSetup = {
-  framework: ".NET 9 ASP.NET Core Web API",
-  nugetPackage: "MongoDB.Driver 3.14.2",
-  configFile: "BackendApi/appsettings.json"
-};
-console.log("Backend Project Setup:", backendSetup);
-```
-
----
-
-## ផ្នែកទី ២៖ សរសេរ C# Backend API ភ្ជាប់ MongoDB (#4–#8)
-
-### មេរៀនទី ៤ — សរសេរ C# Models តំណាងឱ្យ MongoDB Documents (Models/PosModels.cs)
-
-ដើម្បីឱ្យ C# និយាយជាមួយ MongoDB Document បាន យើងបង្កើត Class `Category`, `Product`, និង `Order` ដោយដាក់ `[BsonId]` និង `[BsonRepresentation(BsonType.ObjectId)]` នៅលើ `Id` ដើម្បីឱ្យ MongoDB បម្លែង `ObjectId` ទៅជា `string` ស្អាតសម្រាប់ Angular!
-
-```csharp
-public class Product
 {
-    [BsonId]
-    [BsonRepresentation(BsonType.ObjectId)]
-    public string? Id { get; set; }
-    public string CateId { get; set; } = string.Empty;
-    public string Proname { get; set; } = string.Empty;
-    public decimal Price { get; set; }
-    public decimal Discount { get; set; } = 0;
-    public int Stock { get; set; } = 50;
-    public string Photo { get; set; } = string.Empty;
-}
-```
-
-```javascript
-// ទម្រង់ JSON ដែល C# Backend បញ្ជូនចេញពី MongoDB ទៅឱ្យ Angular
-const sampleProductFromCSharp = {
-  id: "6771a206f9a10c4b11223344",
-  cateId: "6771a200f9a10c4b11220001",
-  proname: "Oreo Frappe",
-  price: 4.20,
-  discount: 10,
-  stock: 30
-};
-console.log("JSON Product DTO ពី C# ទៅ Angular:", sampleProductFromCSharp);
-```
-
-### មេរៀនទី ៥ — បង្កើត MongoDbService & Seed ទិន្នន័យដើមស្វ័យប្រវត្តិ (Services/MongoDbService.cs)
-
-`MongoDbService` តភ្ជាប់ទៅ `MongoClient("mongodb://127.0.0.1:27017")` ហើយទាញ Collections ទាំង ៣ (`categories`, `products`, `orders`) ទុកប្រើរួមគ្នា។ ពេលបើក Backend លើកដំបូង បើ MongoDB នៅទទេ `SeedDefaultDataAsync()` នឹងបញ្ចូលទិន្នន័យគំរូ `Coffee`, `Frappe`, `Bakery`, និងភេសជ្ជៈ ៥ មុខឱ្យដោយស្វ័យប្រវត្តិ!
-
-```csharp
-var client = new MongoClient(conn);
-var database = client.GetDatabase("vy_pos_local");
-Categories = database.GetCollection<Category>("categories");
-Products   = database.GetCollection<Product>("products");
-Orders     = database.GetCollection<Order>("orders");
-```
-
-```javascript
-const seededMenu = [
-  { proname: "Oreo Frappe", cate: "Frappe", price: 4.20, discount: 10 },
-  { proname: "Iced Latte", cate: "Coffee", price: 2.50, discount: 0 },
-  { proname: "Iced Americano", cate: "Coffee", price: 2.00, discount: 0 },
-  { proname: "Matcha Cream Frappe", cate: "Frappe", price: 3.80, discount: 5 },
-  { proname: "Butter Croissant", cate: "Bakery", price: 1.90, discount: 0 }
-];
-console.log("ទិន្នន័យ Seed ដើមក្នុង vy_pos_local:", seededMenu.length, "មុខ");
-```
-
-### មេរៀនទី ៦ — បង្កើត CategoryController & ProductController (GET, POST, PUT, DELETE)
-
-យើងបង្កើត Endpoints ស្តង់ដារដែល **Angular** និង **Postman** អាចហៅប្រើបានភ្លាម៖
-- **`GET /api/category`** ➔ ទាញប្រភេទទំនិញទាំងអស់ពី MongoDB
-- **`POST /api/category`** ➔ បន្ថែម Category ថ្មី (បើទទេ Return `422 Validation failed`)
-- **`GET /api/product?cateId=...`** ➔ ទាញផលិតផលទាំងអស់ ឬច្រោះតាម `cateId`
-- **`POST /api/product`**, **`PUT /api/product/{id}`**, **`DELETE /api/product/{id}`**!
-
-```javascript
-const apiEndpoints = [
-  "GET    http://localhost:5155/api/category",
-  "POST   http://localhost:5155/api/category",
-  "GET    http://localhost:5155/api/product",
-  "POST   http://localhost:5155/api/product",
-  "DELETE http://localhost:5155/api/product/{id}"
-];
-apiEndpoints.forEach((ep) => console.log(ep));
-```
-
-### មេរៀនទី ៧ — OrderController & Atomic Stock ($inc)៖ គណនាវិក្កយបត្រ និងកាត់ស្តុកក្នុង MongoDB
-
-ពេលអតិថិជនចុច **Checkout (បង់ប្រាក់)** នៅលើ Angular៖
-1. Frontend បញ្ជូនតែ `[{ productId, qty }]` ទៅ `POST /api/order/checkout` (**ហាមជឿតម្លៃដែលផ្ញើពី Frontend ដាច់ខាត — Backend C# ត្រូវទាញតម្លៃពិតពី MongoDB មកគណនាដោយខ្លួនឯងដើម្បីសុវត្ថិភាព!**)
-2. C# កាត់ស្តុកក្នុង MongoDB ដោយប្រើ **`Builders<Product>.Update.Inc(p => p.Stock, -line.Qty)`**
-3. រក្សាទុកវិក្កយបត្រចូល Collection `orders`!
-
-```javascript
-// ដំណើរការគណនាវិក្កយបត្រប្រកបដោយសុវត្ថិភាពនៅខាង C# Server
-function serverCheckout(dbProducts, cartReq) {
-  let grandTotal = 0;
-  for (const item of cartReq) {
-    const p = dbProducts.find((x) => x.id === item.productId);
-    if (!p) continue;
-    const unitNet = Number((p.price * (1 - p.discount / 100)).toFixed(2));
-    grandTotal += unitNet * item.qty;
-    p.stock -= item.qty; // Atomic $inc: -qty ក្នុង MongoDB
+  "MongoDbSettings": {
+    "ConnectionString": "mongodb://127.0.0.1:27017",
+    "DatabaseName": "vy_pos_local"
   }
-  return { orderNo: "INV-20261229-001", totalUsd: Number(grandTotal.toFixed(2)), remainingDb: dbProducts };
 }
-
-const mockDb = [{ id: "56", proname: "Oreo Frappe", price: 4.20, discount: 10, stock: 30 }];
-console.log("លទ្ធផល Checkout:", serverCheckout(mockDb, [{ productId: "56", qty: 2 }]));
 ```
 
-### មេរៀនទី ៨ — ការបើក CORS ក្នុង Program.cs ដើម្បីឱ្យ Angular (Port 4200) ហៅ C# API (Port 5155) បាន!
+```javascript
+const folderTree = [
+  "FullStack_POS/",
+  "  ├── BackendApi/              <-- C# .NET 9 Web API (Port 5155)",
+  "  │     ├── appsettings.json   <-- ដាក់ Link mongodb://127.0.0.1:27017",
+  "  │     ├── Models/PosModels.cs",
+  "  │     ├── Services/MongoDbService.cs",
+  "  │     ├── Controllers/ProductController.cs",
+  "  │     └── Program.cs         <-- បើក CORS & Start API",
+  "  └── FrontendAngular/         <-- Angular App (Port 4200)"
+];
+folderTree.forEach((line) => console.log(line));
+```
 
-**ចំណុចដែលសិស្ស Full-Stack ជាប់គាំងញឹកញាប់បំផុត៖** ពេល Angular នៅ `localhost:4200` ហៅទៅ C# API នៅ `localhost:5155` Browser នឹងបិទលោត Error **`blocked by CORS policy`** ប្រសិនបើ C# មិនទាន់បើកសិទ្ធិឱ្យ `localhost:4200`!
-ដូច្នេះក្នុង `Program.cs` យើងត្រូវបន្ថែម៖
-```csharp
-builder.Services.AddCors(options => {
-    options.AddPolicy("AllowAngularLocal", policy =>
-        policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod());
+### មេរៀនទី ៥ — សរសេរ C# Model Class តំណាង Document ក្នុង MongoDB ([BsonId])
+
+នៅក្នុង MongoDB គ្រប់ Document មាន `_id` ជាប្រភេទ `ObjectId("6771a20...")`។ ដើម្បីឱ្យ C# អាន `_id` មកជា `string Id` ធម្មតា ហើយបោះជា JSON ឱ្យ **Angular** ស្រួលប្រើ យើងដាក់ Attribute ២ បន្ទាត់ពីលើ `Id`៖
+```cs-ref
+[BsonId]
+[BsonRepresentation(BsonType.ObjectId)]
+public string? Id { get; set; }
+```
+*(សូមបង្កើត File `Models/PosModels.cs` ដូចកូដគំរូខាងក្រោម — ចុច Run ដើម្បីមើល Object C# បង្កើតទំនិញ!)*
+
+```javascript
+using System;
+
+class Program {
+    static void Main() {
+        string id = "6771a206f9a10c4b11223344";
+        string cateId = "cat_2";
+        string proname = "Oreo Frappe";
+        double price = 4.20;
+        double discount = 10;
+        int stock = 30;
+
+        Console.WriteLine($"Model Ready -> {proname} (${price}, Discount={discount}%, Stock={stock}, Id={id})");
+    }
+}
+```
+
+### មេរៀនទី ៦ — សរសេរ `MongoDbService.cs` ភ្ជាប់ C# ទៅ MongoDB ពិតប្រាកដ
+
+បង្កើត `Services/MongoDbService.cs` ដើម្បីភ្ជាប់ `MongoClient` ទៅ `vy_pos_local` តែ ១ ដងគត់ (Singleton)៖
+```cs-ref
+public class MongoDbService {
+    public IMongoCollection<Product> Products { get; }
+    public IMongoCollection<Category> Categories { get; }
+
+    public MongoDbService(IConfiguration config) {
+        var client = new MongoClient(config["MongoDbSettings:ConnectionString"]);
+        var db = client.GetDatabase(config["MongoDbSettings:DatabaseName"]);
+        Categories = db.GetCollection<Category>("categories");
+        Products   = db.GetCollection<Product>("products");
+    }
+}
+```
+រួចចុះឈ្មោះក្នុង `Program.cs` ដោយ `builder.Services.AddSingleton<MongoDbService>();`!
+
+```javascript
+using System;
+
+class Program {
+    static void Main() {
+        string connString = "mongodb://127.0.0.1:27017";
+        string dbName = "vy_pos_local";
+        Console.WriteLine($"Connecting C# MongoClient -> {connString}");
+        Console.WriteLine($"Selected Database: {dbName}");
+        Console.WriteLine("Collections ready: categories, products, orders");
+    }
+}
+```
+
+### មេរៀនទី ៧ — សរសេរ `ProductController.cs` (GET & POST API ឱ្យ Angular ហៅ)
+
+ក្នុង `Controllers/ProductController.cs` យើងទទួល `MongoDbService` តាម Constructor (Dependency Injection) ហើយបង្កើត Route `[Route("api/[controller]")]` (ក្លាយជា `/api/product`)៖
+```cs-ref
+[ApiController]
+[Route("api/[controller]")]
+public class ProductController : ControllerBase {
+    private readonly MongoDbService _db;
+    public ProductController(MongoDbService db) => _db = db;
+
+    [HttpGet]
+    public async Task<IActionResult> GetAll() {
+        var list = await _db.Products.Find(_ => true).ToListAsync();
+        return Ok(new { success = true, data = list });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] Product item) {
+        await _db.Products.InsertOneAsync(item);
+        return Created("", new { success = true, data = item });
+    }
+}
+```
+
+```javascript
+using System;
+
+class Program {
+    static void Main() {
+        string[] names = { "Oreo Frappe", "Iced Latte", "Matcha Cream" };
+        double[] prices = { 4.20, 2.50, 3.80 };
+
+        Console.WriteLine("GET /api/product -> 200 OK JSON:");
+        for (int i = 0; i < names.Length; i++) {
+            Console.WriteLine("  { id: " + (i + 1) + ", proname: '" + names[i] + "', price: " + prices[i] + " }");
+        }
+    }
+}
+```
+
+### មេរៀនទី ៨ — បើក CORS ក្នុង `Program.cs` (ដោះស្រាយ Error ពេល Angular ហៅ C#)
+
+**សំខាន់ណាស់!** Angular រត់លើ Port **`4200`** ចំណែក C# API រត់លើ Port **`5155`**។ Browser មិនអនុញ្ញាតឱ្យ Port ខុសគ្នាហៅ API គ្នាទេ (**CORS Block Error**) លុះត្រាតែ C# បើកសិទ្ធិក្នុង `Program.cs`:
+```cs-ref
+builder.Services.AddCors(opt => {
+    opt.AddPolicy("AllowAngularLocal", p =>
+        p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod());
 });
-...
+// ...
 app.UseCors("AllowAngularLocal");
+app.MapControllers();
 app.Run("http://localhost:5155");
 ```
 
 ```javascript
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "http://localhost:4200",
-  "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization"
-};
-console.log("CORS Headers ដែល C# Backend អនុញ្ញាតឱ្យ Angular:", corsHeaders);
+using System;
+
+class Program {
+    static void Main() {
+        string frontendOrigin = "http://localhost:4200";
+        string allowedOrigin = "http://localhost:4200";
+
+        if (frontendOrigin == allowedOrigin) {
+            Console.WriteLine("CORS PASSED! Browser allows Angular (:4200) -> C# API (:5155)");
+        } else {
+            Console.WriteLine("BLOCKED by CORS policy!");
+        }
+    }
+}
 ```
 
 ---
 
-## ផ្នែកទី ៣៖ សរសេរ Angular Frontend ភ្ជាប់ទៅ C# API (#9–#13)
+## ជំហានទី ៣៖ បង្កើត Angular Frontend ពី ០ ភ្ជាប់ C# API (#9–#13)
 
-### មេរៀនទី ៩ — បង្កើត Angular App & បើក provideHttpClient() ក្នុង app.config.ts
+### មេរៀនទី ៩ — បង្កើត Angular Project ថ្មី (`ng new`) & បើក `provideHttpClient()`
 
-នៅក្នុង Angular Standalone Project (`FrontendAngular/src/app/app.config.ts`) យើងត្រូវបន្ថែម **`provideHttpClient()`** ចូល `providers` ទើប `PosService` អាចហៅ `http://localhost:5155/api/...` បាន (ប្រសិនបើភ្លេច នឹងលោត Error `NullInjectorError: No provider for _HttpClient`)!
-
-```javascript
-const appConfigProviders = [
-  "provideBrowserGlobalErrorListeners()",
-  "provideRouter(routes)",
-  "provideHttpClient() // សំខាន់បំផុតសម្រាប់ហៅ API!"
-];
-console.log("app.config.ts providers:", appConfigProviders);
+ឥឡូវមកផ្នែក **Frontend Angular**! បើក Terminal ចេញពី `FullStack_POS`:
+```powershell
+npx @angular/cli new FrontendAngular --standalone
+cd FrontendAngular
+npx ng generate service services/pos
 ```
+ជំហានដំបូងត្រូវបើក `src/app/app.config.ts` រួចថែម **`provideHttpClient()`** (បើភ្លេច Angular មិនអាចហៅ C# API បានទេ!)៖
+```typescript
+import { provideHttpClient } from '@angular/common/http';
 
-### មេរៀនទី ១០ — សរសេរ Angular Models & PosService (@Injectable + Observable)
-
-បង្កើត `src/app/services/pos.service.ts` ប្រើ `@Injectable({ providedIn: 'root' })` និង `inject(HttpClient)` ដើម្បីទាក់ទងគ្រប់ Endpoints របស់ C# Backend៖
-- `getCategories()` ➔ `GET http://localhost:5155/api/category`
-- `createCategory(body)` ➔ `POST http://localhost:5155/api/category`
-- `getProducts(cateId?)` ➔ `GET http://localhost:5155/api/product`
-- `checkout(items)` ➔ `POST http://localhost:5155/api/order/checkout`!
-
-```javascript
-// គំរូ PosService ក្នុង Angular Frontend
-const BASE_URL = "http://localhost:5155/api";
-const serviceMethods = [
-  `getCategories() -> GET  ${BASE_URL}/category`,
-  `getProducts()   -> GET  ${BASE_URL}/product`,
-  `createProduct() -> POST ${BASE_URL}/product`,
-  `checkout()      -> POST ${BASE_URL}/order/checkout`
-];
-serviceMethods.forEach((m) => console.log(m));
-```
-
-### មេរៀនទី ១១ — បង្ហាញ Category Pills & Product Cards ក្នុង Angular (Signals + @for)
-
-នៅក្នុង `App` Component (`src/app/app.ts`) ពេលបើកទំព័រ `ngOnInit()` វាហៅ `loadCategories()` និង `loadProducts()` ពី C# Backend រួចប្រើ **`computed()` Signal** ច្រោះផលិតផលតាម Category ដែលអ្នកប្រើចុច និងប្រអប់ស្វែងរក (Search) ភ្លាមៗ!
-
-```javascript
-const products = [
-  { id: "1", cateId: "c2", proname: "Oreo Frappe", price: 4.20, discount: 10 },
-  { id: "2", cateId: "c1", proname: "Iced Latte", price: 2.50, discount: 0 }
-];
-const selectedCate = "c2";
-const filtered = products.filter((p) => !selectedCate || p.cateId === selectedCate);
-console.log("ផលិតផលក្រោយចុច Filter Frappe:", filtered);
-```
-
-### មេរៀនទី ១២ — ប្រព័ន្ធកន្ត្រកទិញទំនិញ Cart & គណនាលុយ Checkout ទៅកាន់ C# + MongoDB
-
-ពេលចុចលើ Product Card៖
-1. បន្ថែមចូល `cart` Signal (បើមានក្នុងកន្ត្រកស្រាប់ បូក `qty + 1`, អាចចុច `+ / -` ឬលុបបាន)
-2. ចុចប៊ូតុង **«គិតលុយ & រក្សាទុក (Checkout)»** ➔ បាញ់ `POST /api/order/checkout` ទៅ C# ➔ C# កាត់ស្តុកក្នុង MongoDB និងបង្កើតវិក្កយបត្រ `INV-...` រក្សាទុកក្នុង `orders` Collection!
-
-```javascript
-let cart = [{ id: "1", proname: "Oreo Frappe", price: 4.20, discount: 10, qty: 2 }];
-const total = cart.reduce((sum, x) => sum + x.price * (1 - x.discount / 100) * x.qty, 0);
-console.log(`កន្ត្រក POS សរុប: $${total.toFixed(2)} (${(Math.round(total * 4050 / 100) * 100).toLocaleString()} ៛)`);
-```
-
-### មេរៀនទី ១៣ — បន្ថែម & លុបទំនិញថ្មីពី Angular Form ទៅ MongoDB (Create / Delete Product)
-
-នៅផ្នែកខាងលើនៃ Angular App មានប៊ូតុង **«+ បន្ថែមផលិតផលថ្មី»** និង **«+ បន្ថែម Category»**៖ ពេលវាយឈ្មោះ តម្លៃ រើសប្រភេទ រួចចុច Save វានឹងបាញ់ `POST` ទៅ C# រក្សាទុកក្នុង **MongoDB ពិតប្រាកដ** — ទោះអ្នកចុច Refresh (`F5`) ក៏ទំនិញថ្មីនោះនៅតែមានជានិច្ច!
-
-```javascript
-const newProductForm = {
-  cateId: "c1",
-  proname: "Caramel Macchiato",
-  price: 3.40,
-  discount: 0,
-  stock: 25
+export const appConfig: ApplicationConfig = {
+  providers: [provideRouter(routes), provideHttpClient()]
 };
-console.log("Payload បាញ់ POST ទៅ http://localhost:5155/api/product:", newProductForm);
+```
+
+```javascript
+const angularSetup = {
+  appName: "FrontendAngular",
+  port: 4200,
+  apiBaseUrl: "http://localhost:5155/api",
+  requiredProvider: "provideHttpClient() in app.config.ts",
+};
+
+console.log("Angular Frontend Config:", angularSetup);
+```
+
+### មេរៀនទី ១០ — សរសេរ `PosService` ក្នុង Angular (ហៅ API ពី C# តាម HttpClient)
+
+បើក `src/app/services/pos.service.ts` ហើយសរសេរ Service សម្រាប់ហៅ URL របស់ C# Backend៖
+```typescript
+@Injectable({ providedIn: 'root' })
+export class PosService {
+  private http = inject(HttpClient);
+  private url = 'http://localhost:5155/api';
+
+  getProducts() {
+    return this.http.get<any>(`${this.url}/product`);
+  }
+  createProduct(data: any) {
+    return this.http.post<any>(`${this.url}/product`, data);
+  }
+}
+```
+សាក Run មើលការហៅ Observable `PosService` ខាងក្រោម៖
+
+```javascript
+interface Product {
+  id: string;
+  proname: string;
+  price: number;
+  discount: number;
+}
+interface ApiResponse {
+  success: boolean;
+  data: Product[];
+}
+
+class PosService {
+  private baseUrl: string = "http://localhost:5155/api";
+
+  getProducts(): Observable<ApiResponse> {
+    console.log("Calling GET", this.baseUrl + "/product");
+    return of({
+      success: true,
+      data: [
+        { id: "67a1", proname: "Oreo Frappe", price: 4.20, discount: 10 },
+        { id: "67a2", proname: "Iced Latte", price: 2.50, discount: 0 },
+      ],
+    });
+  }
+}
+
+const svc = new PosService();
+svc.getProducts().subscribe((res) => console.log("Received from C#:", res.data));
+```
+
+### មេរៀនទី ១១ — បង្ហាញទិន្នន័យ C# API លើ Angular UI (`ngOnInit` + `subscribe` + `@for`)
+
+នៅក្នុង Component របស់ Angular (`app.ts` ឬ `pos.ts`) យើងហៅ `getProducts().subscribe(...)` ពេលបើកទំព័រ `ngOnInit()`។
+> [!TIP] គន្លឹះងាយយល់ (ដូចកូដក្នុងថ្នាក់រៀន!)
+> ពេល API ឆ្លើយមក ជួនកាលជា Array ផ្ទាល់ `[...]` ជួនកាលជា `{ data: [...] }` ដូច្នេះសរសេរ៖
+> `this.lsProduct = Array.isArray(data) ? data : (data.data ?? []);`
+> រួចក្នុង HTML ប្រើ `@for (p of lsProduct; track p.id) { ... }` ដើម្បីគូរ Product Cards!
+
+```javascript
+let lsProduct: Array<{ id: string; proname: string; price: number }> = [];
+
+function bindProduct(apiResponse: any) {
+  lsProduct = Array.isArray(apiResponse) ? apiResponse : (apiResponse.data ?? []);
+  console.log("Bound products to Angular Template:", lsProduct.length);
+  lsProduct.forEach((p) => console.log(`  [Card] ${p.proname} - $${p.price.toFixed(2)}`));
+}
+
+// ទិន្នន័យពី C# { success: true, data: [...] }
+bindProduct({
+  success: true,
+  data: [
+    { id: "1", proname: "Oreo Frappe", price: 4.20 },
+    { id: "2", proname: "Matcha Cream", price: 3.80 },
+  ],
+});
+```
+
+### មេរៀនទី ១២ — ធ្វើ Category Filter & Search លើ Angular Frontend
+
+ពេល User ចុចលើប៊ូតុង **Category (Coffee / Frappe)** ឬវាយឈ្មោះក្នុងប្រអប់ **Search** យើងច្រោះបញ្ជី `lsProduct` ដោយ `.filter(...)` ភ្លាមៗយ៉ាងរលូន!
+
+```javascript
+interface Item { proname: string; cateId: string; price: number; }
+
+const allItems: Item[] = [
+  { proname: "Oreo Frappe", cateId: "frappe", price: 4.20 },
+  { proname: "Iced Latte", cateId: "coffee", price: 2.50 },
+  { proname: "Matcha Frappe", cateId: "frappe", price: 3.80 },
+];
+
+function filterMenu(selectedCate: string, search: string): Item[] {
+  return allItems.filter(
+    (p) => (!selectedCate || p.cateId === selectedCate) && p.proname.toLowerCase().includes(search.toLowerCase())
+  );
+}
+
+console.log("Filter Frappe:", filterMenu("frappe", ""));
+console.log("Search 'Oreo':", filterMenu("", "oreo"));
+```
+
+### មេរៀនទី ១៣ — បន្ថែម & លុបទំនិញពី Angular Form ទៅ C# ➔ MongoDB (`POST` & `DELETE`)
+
+នៅពេលអ្នកបំពេញ Form បន្ថែមទំនិញថ្មីក្នុង Angular រួចចុច **Save**：
+1. Angular ហៅ `this.posService.createProduct(form).subscribe(...)`
+2. វាបាញ់ HTTP `POST` ទៅ C# `/api/product`
+3. C# ហៅ `InsertOneAsync(item)` ចូល MongoDB
+4. ពេលជោគជ័យ Angular ហៅ `bindProduct()` ម្តងទៀត ➔ ទំនិញថ្មីលោតឡើងលើអេក្រង់ភ្លាម!
+
+```javascript
+const mongoProducts: Array<{ id: string; proname: string; price: number }> = [
+  { id: "1", proname: "Oreo Frappe", price: 4.20 },
+];
+
+function saveNewProductFromAngularForm(proname: string, price: number) {
+  const newDoc = { id: String(mongoProducts.length + 1), proname, price };
+  mongoProducts.push(newDoc); // C# InsertOneAsync -> MongoDB
+  console.log("POST /api/product Saved! Total products:", mongoProducts);
+}
+
+saveNewProductFromAngularForm("Butter Croissant", 1.90);
 ```
 
 ---
 
-## ផ្នែកទី ៤៖ របៀប Run Project ទាំងមូលលើ Localhost & តេស្ត End-to-End (#14–#15)
+## ជំហានទី ៤៖ POS Checkout & Run គម្រោងទាំងមូល (#14–#15)
 
-### មេរៀនទី ១៤ — របៀបបើក Run Full-Stack Project ទាំងមូលលើកុំព្យូទ័រអ្នក (Step-by-Step)
+### មេរៀនទី ១៤ — គិតលុយ POS Cart & Checkout កាត់ស្តុក `$inc` (Angular ➔ C# ➔ MongoDB)
 
-ដើម្បីបើកដំណើរការប្រព័ន្ធ Full-Stack ពិតប្រាកដនៅក្នុងថត `C:\Users\Leng Sopheaktra\Downloads\FullStack_POS_Local`៖
-
-**ជំហានទី ១ — បើក Terminal ទី ១ (Run Backend C# + MongoDB)៖**
-```powershell
-cd "C:\Users\Leng Sopheaktra\Downloads\FullStack_POS_Local\BackendApi"
-dotnet run
-```
-*(រង់ចាំឃើញពាក្យ `Now listening on: http://localhost:5155`)*
-
-**ជំហានទី ២ — បើក Terminal ទី ២ (Run Frontend Angular)៖**
-```powershell
-cd "C:\Users\Leng Sopheaktra\Downloads\FullStack_POS_Local\FrontendAngular"
-npx ng serve -o
-```
-*(វានឹងបើក Browser ទៅ **`http://localhost:4200`** ដោយស្វ័យប្រវត្តិ ហើយទាញទិន្នន័យពិតពី C# + MongoDB!)*
+នេះជាលំហូរពេញលេញពេលភ្ញៀវទិញភេសជ្ជៈ៖
+1. Angular រក្សាកន្ត្រក `cart` (បន្ថែម/បន្ថយ `qty`)
+2. ចុច **Checkout** ➔ Angular ផ្ញើតែ `[{ productId, qty }]` ទៅ `POST http://localhost:5155/api/order/checkout`
+3. C# ទាញតម្លៃពិតពី MongoDB, គណនាសរុប + បញ្ចុះតម្លៃ, កាត់ស្តុកដោយ **`$inc: { stock: -qty }`**, និងរក្សាទុកវិក្កយបត្រចូល Collection `orders`!
 
 ```javascript
-console.log("Terminal 1 (C# Backend)  : dotnet run  -> http://localhost:5155/api/product");
-console.log("Terminal 2 (Angular UI)  : ng serve -o -> http://localhost:4200");
-console.log("MongoDB Compass          : mongodb://127.0.0.1:27017 -> database: vy_pos_local");
-```
-
-### មេរៀនទី ១៥ — ⭐ Full-Stack Checklist & Error Troubleshooting (ពេលជួបបញ្ហា)
-
-សង្ខេបវិធីដោះស្រាយបញ្ហាដែលឧស្សាហ៍ជួបពេល Run Full-Stack Local៖
-1. **Angular មិនចេញទិន្នន័យ / Network Error៖** ពិនិត្យថា Terminal ទី ១ (`dotnet run`) កំពុង Run នៅ `http://localhost:5155` និង Windows Service `MongoDB` កំពុង `Running`។
-2. **CORS Error ក្រហមក្នុង Console (F12)៖** ត្រូវប្រាកដថាបើក Angular តាម `http://localhost:4200` (ត្រូវគ្នានឹង `WithOrigins("http://localhost:4200")` ក្នុង `Program.cs`)។
-3. **ចង់បញ្ចូល/មើលទិន្នន័យផ្ទាល់៖** បើក **MongoDB Compass** ➔ `vy_pos_local` ➔ មើល Collections `categories`, `products`, និង `orders` ដែលទើប Checkout!
-
-```javascript
-const checklist = [
-  "[1] MongoDB Service 9.0 Running on 127.0.0.1:27017",
-  "[2] C# Backend compiled & listening on http://localhost:5155",
-  "[3] Angular Frontend built & served on http://localhost:4200",
-  "[4] CORS AllowAngularLocal enabled in Program.cs"
+// សាកល្បងលំហូរ Checkout ពេញលេញពី Angular Cart -> C# Server -> MongoDB $inc
+const dbProducts = [
+  { id: "prod_1", proname: "Oreo Frappe", price: 4.20, discount: 10, stock: 30 },
+  { id: "prod_2", proname: "Iced Latte", price: 2.50, discount: 0, stock: 50 }
 ];
-checklist.forEach((c) => console.log(c));
+const angularCart = [
+  { productId: "prod_1", qty: 2 },
+  { productId: "prod_2", qty: 1 }
+];
+
+let totalUsd = 0;
+angularCart.forEach((line) => {
+  const prod = dbProducts.find((p) => p.id === line.productId);
+  const net = Number((prod.price * (1 - prod.discount / 100)).toFixed(2));
+  totalUsd += net * line.qty;
+  prod.stock -= line.qty; // MongoDB Update.Inc(Stock, -qty)
+});
+
+console.log("វិក្កយបត្រសរុប:", "$" + totalUsd.toFixed(2), "| KHR:", Math.round(totalUsd * 4050) + " ៛");
+console.log("ស្តុកថ្មីក្នុង MongoDB:", dbProducts);
+```
+
+### មេរៀនទី ១៥ — ⭐ របៀប Run Project ទាំងមូលលើម៉ាស៊ីន & ដោះស្រាយ Error ពេលតភ្ជាប់
+
+គម្រោងពេញលេញរបស់យើងមានរួចស្រេចនៅ `C:\Users\Leng Sopheaktra\Downloads\FullStack_POS_Local`!
+ដើម្បីដំណើរការពីដើមដល់ចប់ សូមបើក **Terminal ២ ផ្ទាំង**៖
+1. **Terminal 1 (C# Backend + MongoDB):**
+   ```powershell
+   cd "C:\Users\Leng Sopheaktra\Downloads\FullStack_POS_Local\BackendApi"
+   dotnet run
+   ```
+   *(ត្រូវឃើញ `Now listening on: http://localhost:5155`)*
+2. **Terminal 2 (Angular Frontend):**
+   ```powershell
+   cd "C:\Users\Leng Sopheaktra\Downloads\FullStack_POS_Local\FrontendAngular"
+   npx ng serve -o
+   ```
+   *(បើក `http://localhost:4200` ភ្លាម!)*
+
+| បញ្ហាពេលភ្ជាប់ | មូលហេតុពិត | វិធីដោះស្រាយភ្លាមៗ |
+| :--- | :--- | :--- |
+| **`blocked by CORS policy`** | C# មិនទាន់បើកឱ្យ `localhost:4200` ចូល | ពិនិត្យ `app.UseCors("AllowAngularLocal")` ក្នុង `Program.cs` |
+| **`NullInjectorError: _HttpClient`** | ភ្លេចបើក `HttpClient` ក្នុង Angular | បន្ថែម `provideHttpClient()` ក្នុង `app.config.ts` |
+| **`MongoConnectionException`** | MongoDB Service មិនទាន់ដើរ | បើក Services ➔ Start `MongoDB` (`127.0.0.1:27017`) |
+| **Field ទទេ `undefined` លើ Angular** | ឈ្មោះ Key JSON ខុសគ្នារវាង C# និង TS | C# បម្លែងជា camelCase (`proname`, `cateId`, `price`) ត្រូវដាក់ TS ឱ្យដូច! |
+
+```javascript
+const verifySteps = [
+  "1. MongoDB Service running on mongodb://127.0.0.1:27017",
+  "2. C# Web API running on http://localhost:5155 (Swagger + CORS enabled)",
+  "3. Angular UI running on http://localhost:4200 (provideHttpClient enabled)",
+  "4. Open Browser -> Test Add Product, Filter Category, Checkout & Check MongoDB Compass!"
+];
+verifySteps.forEach((s) => console.log(s));
 ```
