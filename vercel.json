@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo skip-install",
+  "buildCommand": "mkdir -p _vercel_site && cp index.html JS_Course_Interactive.html README.md _vercel_site/ && cp -r docs _vercel_site/",
+  "outputDirectory": "_vercel_site"
+}
