@@ -1983,35 +1983,10 @@
     .stat-box { overflow: hidden; min-width: 0; }
     .stat-lbl { white-space: normal !important; overflow-wrap: break-word; line-height: 1.45; }
 
-    /* Left-side Icon-Only Sidebar Toggle (Open on left edge, X inside left sidebar) */
-    .sb-left-open-btn {
-      position: fixed;
-      top: 74px;
-      left: 16px;
-      z-index: 95;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(10px);
-      transition: all 0.18s ease;
-    }
-    .sb-left-open-btn:hover {
-      border-color: #3b82f6;
-      color: #2563eb;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-    }
-    .sb-close-icon-btn {
-      width: 30px;
-      height: 30px;
+    /* Pro Docs Inline Sidebar Drawer Toggle (Matches Stripe / VitePress / Vercel Docs) */
+    .sb-inline-toggle, .sb-close-icon-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -2020,21 +1995,22 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.16s ease;
+      flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .sb-close-icon-btn:hover {
+    .sb-inline-toggle:hover, .sb-close-icon-btn:hover {
       border-color: #3b82f6;
       color: #2563eb;
-      background: rgba(59, 130, 246, 0.08);
+      background: rgba(59, 130, 246, 0.1);
     }
-    body.sidebar-closed .workspace {
-      padding-left: 72px;
+    [data-theme="dark"] .sb-inline-toggle:hover, [data-theme="dark"] .sb-close-icon-btn:hover {
+      color: #60a5fa;
     }
-    @media (max-width: 720px) {
-      body.sidebar-closed .workspace {
-        padding-top: 66px;
-        padding-left: 16px;
-      }
+    .hero-btn.main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     /* Cleaner, Lighter English & Title Weights (Not overly big/bold) */
@@ -2146,9 +2122,8 @@
         <h1 id="heroTitleHtml" class="hero-title">រៀនសរសេរកូដ និងអនុវត្តផ្ទាល់ <span class="tfd-accent">កម្រិតអាជីព Full-Stack</span></h1>
         <p id="heroSubTxt" class="hero-sub">វេទិកាសិក្សាឥតគិតថ្លៃ៖ មេរៀន A–Z អត្ថបទបច្ចេកទេស ប្រអប់ Run កូដផ្ទាល់លើ Web និងតេស្តសមត្ថភាព។</p>
         <div class="hero-actions">
-          <button type="button" id="resumeBtn" class="hero-btn main">បន្តរៀន៖ JavaScript (មេរៀនទី ១) →</button>
-          <button type="button" id="heroArticlesBtn" class="hero-btn sec">អានអត្ថបទ (/articles)</button>
-          <button type="button" id="heroQuizBtn" class="hero-btn sec">តេស្តសមត្ថភាព</button>
+          <button type="button" id="resumeBtn" class="hero-btn main">ចាប់ផ្តើមរៀន</button>
+          <button type="button" id="heroArticlesBtn" class="hero-btn sec">អានអត្ថបទ</button>
         </div>
       </div>
 
@@ -2215,8 +2190,6 @@
   <!-- ================= 2. LESSON WORKSPACE ================= -->
   <div id="overlay" class="overlay"></div>
 
-  <button type="button" id="sidebarLeftOpenBtn" class="sb-left-open-btn hidden" title="Open Lessons" aria-label="Open menu"></button>
-
   <aside class="sidebar hidden" id="sidebar">
     <div class="sb-top">
       <div class="sb-course-hdr">
@@ -2239,6 +2212,7 @@
     <article class="md-article">
       <div class="art-meta">
         <div class="art-badges">
+          <button type="button" id="sidebarLeftOpenBtn" class="sb-inline-toggle hidden" title="Open Menu" aria-label="Open menu"></button>
           <span id="coursePill" class="pill pill-course"></span>
           <span id="partPill" class="pill pill-part"></span>
           <span id="kindPill" class="pill pill-les"></span>
@@ -2419,8 +2393,8 @@
       file: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l-2 2 2 2"/><path d="M14 13l2 2-2 2"/></svg>`,
       sun: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
       moon: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
-      menu: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
-      close: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      menu: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="14 9 17 12 14 15"/></svg>`,
+      close: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="16 15 13 12 16 9"/></svg>`,
       check: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
       arrow: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
       book: `<svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
@@ -7821,7 +7795,7 @@ function executeMySqlScript(sqlSrc) {
         heroTag: "បណ្តុះបណ្តាល Full-Stack Developer • ភាសាខ្មែរ & English",
         heroTitleHtml: `រៀនសរសេរកូដ និងអនុវត្តផ្ទាល់ <span class="tfd-accent">កម្រិតអាជីព Full-Stack</span>`,
         heroSub: "វេទិកាសិក្សាឥតគិតថ្លៃ៖ មេរៀន A–Z អត្ថបទបច្ចេកទេស ប្រអប់ Run កូដផ្ទាល់លើ Web និងតេស្តសមត្ថភាព។",
-        heroArticlesBtn: "អានអត្ថបទ (/articles)", heroQuizBtn: "តេស្តសមត្ថភាព",
+        heroStartBtn: "ចាប់ផ្តើមរៀន", heroArticlesBtn: "អានអត្ថបទ",
         statCoursesLbl: "វគ្គសិក្សាពេញលេញ", statDoneLbl: "មេរៀនបានបញ្ចប់", statQuizLbl: "តេស្តបានឆ្លងកាត់", statEngLbl: "សាកល្បងកូដផ្ទាល់",
         secCoursesTitle: "វគ្គសិក្សាទាំងអស់ (All Courses)",
         globalSearchPh: "ស្វែងរកមេរៀនទូទាំង ១៧ វគ្គ (ឧ. Flexbox, React, Laravel, JWT, git reflog)...",
@@ -7855,7 +7829,7 @@ function executeMySqlScript(sqlSrc) {
         heroTag: "Full-Stack Engineering Portal • Khmer & English",
         heroTitleHtml: `Master Full-Stack Coding &amp; <span class="tfd-accent">Real-World Engineering</span>`,
         heroSub: "Free interactive developer academy: A–Z courses, technical articles, 16 live in-browser code sandboxes, and self-paced quizzes.",
-        heroArticlesBtn: "Browse Articles", heroQuizBtn: "Quiz Center",
+        heroStartBtn: "Start Learning", heroArticlesBtn: "Browse Articles",
         statCoursesLbl: "Complete Courses", statDoneLbl: "Lessons Completed", statQuizLbl: "Quizzes Passed", statEngLbl: "Interactive Code Lab",
         secCoursesTitle: "Course Catalog (17 Tracks)",
         globalSearchPh: "Search across 743 lessons (e.g. Flexbox, React Hooks, Laravel, JWT, git reflog)...",
@@ -7954,8 +7928,9 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("heroTagTxt").textContent = d.heroTag;
       document.getElementById("heroTitleHtml").innerHTML = d.heroTitleHtml;
       document.getElementById("heroSubTxt").textContent = d.heroSub;
+      const rb = document.getElementById("resumeBtn");
+      if (rb) rb.innerHTML = `<span>${escHtml(d.heroStartBtn)}</span> ${DEV_SVGS.arrow}`;
       document.getElementById("heroArticlesBtn").textContent = d.heroArticlesBtn;
-      document.getElementById("heroQuizBtn").textContent = d.heroQuizBtn;
       document.getElementById("statCoursesLbl").textContent = d.statCoursesLbl;
       document.getElementById("statDoneLbl").textContent = d.statDoneLbl;
       document.getElementById("statQuizLbl").textContent = d.statQuizLbl;
@@ -8043,14 +8018,16 @@ function executeMySqlScript(sqlSrc) {
         targetEl.classList.add("anim-enter");
       }
       if (hashTarget !== false) {
+        const baseClean = (location.pathname || "/") + (location.search || "");
         const hMap = {
-          catalog: "#/",
-          articles: "#/articles",
-          article: "#/article/" + (state.articleSlug || ""),
-          lesson: "#/lesson/" + state.course,
-          quiz: "#/quiz/" + state.course
+          catalog: baseClean,
+          articles: baseClean + "#/articles",
+          article: baseClean + "#/article/" + (state.articleSlug || ""),
+          lesson: baseClean + "#/lesson/" + state.course,
+          quiz: baseClean + "#/quiz/" + state.course
         };
-        try { if (location.hash !== hMap[viewName]) history.replaceState(null, "", hMap[viewName]); } catch (e) {}
+        const curFull = (location.pathname || "/") + (location.search || "") + (location.hash || "");
+        try { if (curFull !== hMap[viewName]) history.replaceState(null, "", hMap[viewName]); } catch (e) {}
       }
       if (viewName === "catalog") renderCatalog();
       else if (viewName === "articles") renderArticles();
@@ -8181,10 +8158,8 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("statDone").textContent = `${totalDoneAll} / ${totalAllLessons}`;
       document.getElementById("statQuizDone").textContent = `${quizzesPassed} / ${COURSE_META.length}`;
 
-      const curMeta = COURSE_META.find((m) => m.id === state.course) || COURSE_META[0];
-      const curTitle = isEn ? (COURSE_EN[curMeta.id]?.title || curMeta.title) : curMeta.title;
-      const curIdx = state.idx[curMeta.id] || 0;
-      document.getElementById("resumeBtn").textContent = `${t("resumePrefix")} ${curTitle} (${t("lessonNumPrefix")} ${curIdx + 1}) →`;
+      const rb = document.getElementById("resumeBtn");
+      if (rb) rb.innerHTML = `<span>${escHtml(t("heroStartBtn"))}</span> ${DEV_SVGS.arrow}`;
 
       const tracks = I18N[state.uiLang]?.tracks || I18N.km.tracks;
       const pillWrap = document.getElementById("courseTrackPills");
@@ -8876,8 +8851,9 @@ function executeMySqlScript(sqlSrc) {
     document.getElementById("brandHomeBtn").addEventListener("click", () => setView("catalog"));
     document.getElementById("quizBackHomeBtn").addEventListener("click", () => setView("catalog"));
     document.getElementById("quizBackLessonBtn").addEventListener("click", () => openCourseLesson(state.course));
-    document.getElementById("resumeBtn").addEventListener("click", () => openCourseLesson(state.course));
-    document.getElementById("heroQuizBtn").addEventListener("click", () => openQuizCenter());
+    document.getElementById("resumeBtn").addEventListener("click", () => {
+      document.getElementById("coursesAnchor")?.scrollIntoView({ behavior: "smooth" });
+    });
     document.getElementById("lessonGoQuizBtn").addEventListener("click", () => openQuizCenter(state.course));
 
     if (sidebarLeftOpenBtn) {
