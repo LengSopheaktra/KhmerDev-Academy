@@ -197,7 +197,7 @@
       white-space: nowrap;
     }
     @media (max-width: 860px) {
-      .brand-name, .prog-badge, #fsDec, #fsInc { display: none; }
+      .brand-name, .prog-badge { display: none; }
     }
 
     /* ================= HOME / COURSE CATALOG VIEW ================= */
@@ -1125,22 +1125,70 @@
     }
     .lang-btn:hover { background: var(--tfd) !important; color: #fff !important; }
 
-    /* Ambient masked dot-grid inside TFDevs-style Hero */
+    /* Ambient masked dot-grid inside TFDevs-style Hero (Proper Light & Dark contrast) */
+    body, .navbar, .hero-card, .c-card, .art-card, .md-article, .quiz-card, .stat-box, .articles-hero, .reader-card {
+      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
     .hero-card {
       position: relative;
       overflow: hidden;
+      background-color: var(--card) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
       background-image:
-        radial-gradient(rgba(16, 185, 129, 0.18) 1px, transparent 1px),
-        linear-gradient(135deg, var(--card) 0%, var(--surface) 100%) !important;
+        radial-gradient(rgba(16, 185, 129, 0.22) 1px, transparent 1px),
+        linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%) !important;
       background-size: 22px 22px, 100% 100% !important;
     }
+    [data-theme="dark"] .hero-card {
+      background-image:
+        radial-gradient(rgba(52, 211, 153, 0.16) 1px, transparent 1px),
+        linear-gradient(135deg, #111827 0%, #0f172a 60%, #064e3b 100%) !important;
+      border-color: #1f2937 !important;
+      color: #f8fafc !important;
+    }
+    .hero-title { color: var(--text) !important; }
+    .hero-sub { color: var(--muted) !important; }
     .hero-tag {
       background: var(--tfd-soft) !important;
-      border: 1px solid var(--tfd-border);
+      border: 1px solid var(--tfd-border) !important;
       color: var(--tfd) !important;
     }
-    .hero-btn.main { background: var(--tfd) !important; border-color: var(--tfd) !important; }
+    .hero-btn.main { background: var(--tfd) !important; color: #ffffff !important; border: 1px solid var(--tfd) !important; }
     .hero-btn.main:hover { filter: brightness(1.08); }
+    .hero-btn.sec {
+      background: var(--card) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .hero-btn.sec:hover { border-color: var(--tfd) !important; color: var(--tfd) !important; }
+
+    .hero-stats {
+      background: rgba(241, 245, 249, 0.85) !important;
+      border: 1px solid var(--border) !important;
+    }
+    [data-theme="dark"] .hero-stats {
+      background: rgba(15, 23, 42, 0.72) !important;
+      border-color: #1e293b !important;
+    }
+    .stat-box {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .stat-val { color: var(--tfd) !important; }
+    .stat-lbl { color: var(--muted) !important; }
+
+    /* Fix Next.js button contrast in Dark Mode */
+    [data-theme="dark"] .c-card[data-open-course="nextjs"] .c-open-btn { color: #0f172a !important; }
+
+    /* Smooth Page & Language Switch Animations */
+    @keyframes uiSlideFade {
+      0% { opacity: 0; transform: translateY(12px) scale(0.994); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-enter {
+      animation: uiSlideFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 
     /* Track Filter Pills */
     .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
@@ -1258,14 +1306,8 @@
     </div>
 
     <div class="nav-right">
-      <button type="button" id="navQuizBtn" class="nav-btn quiz-pill">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span id="navQuizTxt">ធ្វើតេស្ត</span>
-      </button>
       <span id="progBadge" class="prog-badge hidden">0 / 0</span>
-      <button type="button" id="langToggleBtn" class="nav-btn lang-btn" title="Switch Khmer / English UI">EN</button>
-      <button type="button" id="fsDec" class="nav-btn mono" title="Decrease font">A-</button>
-      <button type="button" id="fsInc" class="nav-btn mono" title="Increase font">A+</button>
+      <button type="button" id="langToggleBtn" class="nav-btn lang-btn" title="Switch Khmer / English UI">English</button>
       <button type="button" id="themeBtn" class="nav-btn" title="Toggle Dark/Light"></button>
     </div>
   </header>
@@ -6957,6 +6999,9 @@ function executeMySqlScript(sqlSrc) {
         quizCtaTitle: "រៀនចប់មេរៀននេះហើយ ចង់សាកល្បងតេស្តទេ?",
         quizCtaSub: "ធ្វើតេស្តពហុជ្រើសរើសជាមួយការពន្យល់ចម្លើយភ្លាមៗជាភាសាខ្មែរ",
         quizCtaBtn: "ធ្វើតេស្តវគ្គនេះ →",
+        quizCenterTitle: "មជ្ឈមណ្ឌលតេស្តសមត្ថភាព (Learned Quiz)",
+        quizBackLesson: "← ត្រឡប់ទៅមេរៀន",
+        quizBackHome: "ទំព័រដើម",
         footerTagline: "នាំយកបច្ចេកវិទ្យា Full-Stack សម្រាប់អ្នកសិក្សាកម្ពុជា",
         tracks: { all: "ទាំងអស់", frontend: "Frontend & UI", backend: "Backend & API", database: "Database SQL/NoSQL", fullstack: "Full-Stack & Security" },
         artCats: { all: "ទាំងអស់", frontend: "Frontend", backend: "Backend", database: "Database", security: "Security", devops: "Git & DevOps", fullstack: "Full-Stack" }
@@ -6988,6 +7033,9 @@ function executeMySqlScript(sqlSrc) {
         quizCtaTitle: "Ready to test your knowledge on this topic?",
         quizCtaSub: "Take the interactive multiple-choice quiz with instant explanations.",
         quizCtaBtn: "Take Course Quiz →",
+        quizCenterTitle: "Interactive Quiz (Based on Learned Lessons)",
+        quizBackLesson: "← Back to Lesson",
+        quizBackHome: "Home",
         footerTagline: "Empowering Cambodian developers with practical Full-Stack engineering.",
         tracks: { all: "All Tracks", frontend: "Frontend & UI", backend: "Backend & API", database: "Databases", fullstack: "Full-Stack & Security" },
         artCats: { all: "All", frontend: "Frontend", backend: "Backend", database: "Database", security: "Security", devops: "Git & DevOps", fullstack: "Full-Stack" }
@@ -7053,7 +7101,6 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("tabArticles").textContent = d.navArticles;
       document.getElementById("tabQuiz").textContent = d.navQuiz;
       document.getElementById("backCatalogTxt").textContent = d.allCoursesBtn;
-      document.getElementById("navQuizTxt").textContent = d.quizPill;
       document.getElementById("langToggleBtn").textContent = d.langSwitchBtn;
 
       document.getElementById("heroTagTxt").textContent = d.heroTag;
@@ -7083,6 +7130,9 @@ function executeMySqlScript(sqlSrc) {
       if (pDirs[0]) pDirs[0].textContent = d.prevDir;
       if (pDirs[1]) pDirs[1].textContent = d.nextDir;
 
+      const qh = document.querySelector("#quizView .sec-heading"); if (qh) qh.textContent = d.quizCenterTitle;
+      const qbl = document.getElementById("quizBackLessonBtn"); if (qbl) qbl.textContent = d.quizBackLesson;
+      const qbh = document.getElementById("quizBackHomeBtn"); if (qbh) qbh.textContent = d.quizBackHome;
       document.getElementById("footerTagline").textContent = d.footerTagline;
       document.getElementById("ftHome").textContent = d.navHome;
       document.getElementById("ftCourses").textContent = d.navCourses;
@@ -7094,6 +7144,7 @@ function executeMySqlScript(sqlSrc) {
       else if (state.view === "articles") renderArticles();
       else if (state.view === "article" && state.articleSlug) openArticleReader(state.articleSlug);
       else if (state.view === "lesson") syncProgressUI();
+      else if (state.view === "quiz") { renderQuizTabs(); renderQuizQuestion(); }
     }
 
     function syncAppearance() {
@@ -7139,6 +7190,13 @@ function executeMySqlScript(sqlSrc) {
 
       syncNavTabs(viewName);
       syncSidebar();
+      const viewElMap = { catalog: catalogView, articles: articlesView, article: articleReaderView, lesson: lessonView, quiz: quizView };
+      const targetEl = viewElMap[viewName];
+      if (targetEl) {
+        targetEl.classList.remove("anim-enter");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("anim-enter");
+      }
       if (hashTarget !== false) {
         const hMap = {
           catalog: "#/",
@@ -7760,8 +7818,31 @@ function executeMySqlScript(sqlSrc) {
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     }
 
+    function getLearnedStats(cId) {
+      const total = COURSES[cId]?.total || 1;
+      const doneObj = state.done[cId] || {};
+      const doneIndices = Object.keys(doneObj).filter((k) => doneObj[k]).map(Number);
+      const doneCnt = doneIndices.length;
+      const maxDoneIdx = doneCnt ? Math.max(...doneIndices) : -1;
+      const curIdx = state.idx[cId] || 0;
+      const reachedLessons = Math.max(doneCnt, maxDoneIdx + 1, curIdx > 0 ? curIdx + 1 : 0);
+      const allQ = COURSE_QUIZZES[cId] || [];
+      if (reachedLessons <= 0) return { learned: false, doneCnt: 0, reachedLessons: 0, total, unlockedQs: [] };
+      const ratio = Math.min(1, reachedLessons / total);
+      const qCnt = Math.max(1, Math.min(allQ.length, Math.ceil(allQ.length * ratio)));
+      return { learned: true, doneCnt, reachedLessons, total, unlockedQs: allQ.slice(0, qCnt) };
+    }
+
+    function getLearnedCourses() {
+      return COURSE_META.filter((m) => getLearnedStats(m.id).learned);
+    }
+
     function openQuizCenter(courseId) {
-      const target = courseId || state.course || "js";
+      const learned = getLearnedCourses();
+      let target = courseId;
+      if (!target) {
+        target = learned.find((m) => m.id === state.course)?.id || (learned[0]?.id || "learned_empty");
+      }
       if (COURSES[target]) {
         state.course = target;
         syncAppearance();
@@ -7770,26 +7851,43 @@ function executeMySqlScript(sqlSrc) {
       startQuiz(target);
     }
 
-    function startQuiz(courseKey) {
+    function startQuiz(courseKey, forceStarter = false) {
       let qs = [];
+      const isEn = state.uiLang === "en";
       if (courseKey === "mixed") {
-        COURSE_META.forEach((m) => {
-          (COURSE_QUIZZES[m.id] || []).slice(0, 2).forEach((q) => qs.push(Object.assign({ cTitle: m.title }, q)));
+        getLearnedCourses().forEach((m) => {
+          const st = getLearnedStats(m.id);
+          const cTitle = isEn ? (COURSE_EN[m.id]?.title || m.title) : m.title;
+          st.unlockedQs.slice(0, 2).forEach((q) => qs.push(Object.assign({ cTitle }, q)));
         });
-      } else {
+      } else if (COURSES[courseKey]) {
         const meta = COURSE_META.find((m) => m.id === courseKey);
-        qs = (COURSE_QUIZZES[courseKey] || []).map((q) => Object.assign({ cTitle: meta ? meta.title : courseKey }, q));
+        const cTitle = isEn ? (COURSE_EN[courseKey]?.title || meta?.title || courseKey) : (meta?.title || courseKey);
+        const st = getLearnedStats(courseKey);
+        const pool = st.learned ? st.unlockedQs : (forceStarter ? (COURSE_QUIZZES[courseKey] || []).slice(0, 2) : []);
+        qs = pool.map((q) => Object.assign({ cTitle }, q));
       }
-      quizSession = { course: courseKey, questions: qs, qIdx: 0, score: 0, answers: [] };
+      quizSession = { course: courseKey, questions: qs, qIdx: 0, score: 0, answers: [], showReview: false };
       renderQuizTabs();
       renderQuizQuestion();
     }
 
     function renderQuizTabs() {
-      const tabsHtml = COURSE_META.map((m) =>
-        `<button type="button" class="q-tab ${quizSession.course === m.id ? "active" : ""}" data-qcourse="${m.id}"><span class="ico-badge">${DEV_SVGS[m.id] || ""}</span><span>${escHtml(m.code)}: ${escHtml(m.title.split(" ")[0])} (${(COURSE_QUIZZES[m.id] || []).length})</span></button>`
-      ).join("") + `<button type="button" class="q-tab ${quizSession.course === "mixed" ? "active" : ""}" data-qcourse="mixed"><span class="ico-badge">${DEV_SVGS.fs}</span><span>តេស្តចម្រុះគ្រប់ភាសា (${COURSE_META.length * 2})</span></button>`;
+      const learned = getLearnedCourses();
       const box = document.getElementById("quizCourseTabs");
+      const isEn = state.uiLang === "en";
+      if (learned.length === 0) {
+        box.innerHTML = "";
+        return;
+      }
+      let tabsHtml = learned.map((m) => {
+        const st = getLearnedStats(m.id);
+        return `<button type="button" class="q-tab ${quizSession.course === m.id ? "active" : ""}" data-qcourse="${m.id}"><span class="ico-badge">${DEV_SVGS[m.id] || ""}</span><span>${escHtml(m.code)} (${st.unlockedQs.length}/${(COURSE_QUIZZES[m.id] || []).length})</span></button>`;
+      }).join("");
+      if (learned.length >= 2) {
+        const mixCnt = learned.reduce((s, m) => s + Math.min(2, getLearnedStats(m.id).unlockedQs.length), 0);
+        tabsHtml += `<button type="button" class="q-tab ${quizSession.course === "mixed" ? "active" : ""}" data-qcourse="mixed"><span class="ico-badge">${DEV_SVGS.fs}</span><span>${isEn ? "Mixed Learned Quiz" : "តេស្តចម្រុះអ្វីដែលបានរៀន"} (${mixCnt})</span></button>`;
+      }
       box.innerHTML = tabsHtml;
       box.querySelectorAll("[data-qcourse]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -7802,7 +7900,29 @@ function executeMySqlScript(sqlSrc) {
 
     function renderQuizQuestion() {
       const card = document.getElementById("quizCard");
-      const { questions, qIdx, score } = quizSession;
+      const { questions, qIdx, score, course } = quizSession;
+      const isEn = state.uiLang === "en";
+      if (questions.length === 0) {
+        const targetCourse = COURSES[course] ? course : state.course;
+        const cTitle = isEn ? (COURSE_EN[targetCourse]?.title || targetCourse) : (COURSE_META.find((m) => m.id === targetCourse)?.title || targetCourse);
+        card.innerHTML = `
+          <div style="text-align:center; padding: 24px 12px;">
+            <div style="font-size:2.2rem; margin-bottom:10px;">📚</div>
+            <h3 style="font-size:1.25rem; margin-bottom:8px;">${isEn ? "Learn at least 1 lesson first to unlock this Quiz" : "មិនទាន់មានមេរៀនដែលបានរៀនក្នុងវគ្គនេះទេ"}</h3>
+            <p style="color:var(--muted); max-width:520px; margin:0 auto 20px;">
+              ${isEn ? `Quizzes are generated automatically from lessons you study in ${escHtml(cTitle)}.` : `មជ្ឈមណ្ឌលតេស្តបង្កើតសំណួរតែពីមេរៀនដែលអ្នកបានរៀនក្នុង «${escHtml(cTitle)}» ប៉ុណ្ណោះ ដើម្បីកុំឱ្យសំណួរចេញហួសអ្វីដែលបានរៀន!`}
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="quizGoLearnBtn" class="nav-btn primary">${isEn ? "Start Learning Lesson 1 →" : "ចូលរៀនមេរៀនទី ១ →"}</button>
+              ${COURSES[targetCourse] ? `<button type="button" id="quizPreview2Btn" class="nav-btn">${isEn ? "Try 2 Starter Questions" : "សាកល្បង ២ សំណួរដំបូង"}</button>` : ""}
+            </div>
+          </div>
+        `;
+        document.getElementById("quizGoLearnBtn").addEventListener("click", () => openCourseLesson(targetCourse));
+        const p2 = document.getElementById("quizPreview2Btn");
+        if (p2) p2.addEventListener("click", () => startQuiz(targetCourse, true));
+        return;
+      }
       if (qIdx >= questions.length) {
         renderQuizSummary();
         return;
@@ -7882,7 +8002,10 @@ function executeMySqlScript(sqlSrc) {
             <button type="button" id="retryQuizBtn" class="nav-btn primary">ធ្វើតេស្តម្តងទៀត</button>
             <button type="button" id="goCourseFromSummary" class="nav-btn">ទៅមើលមេរៀន</button>
           </div>
-          <div class="review-list">
+          <div style="margin-top:16px;">
+            <button type="button" id="toggleReviewBtn" class="nav-btn" style="margin:0 auto;">មើលចម្លើយលម្អិត (Review ${answers.length}) ▾</button>
+          </div>
+          <div id="quizReviewList" class="review-list hidden">
             ${answers.map((a, i) => `
               <div class="rev-item ${a.isOk ? "ok" : "bad"}">
                 <div><strong>សំណួរទី ${i + 1}:</strong> ${fmtQuizText(a.q)}</div>
@@ -7894,6 +8017,9 @@ function executeMySqlScript(sqlSrc) {
           </div>
         </div>
       `;
+      document.getElementById("toggleReviewBtn").addEventListener("click", () => {
+        document.getElementById("quizReviewList").classList.toggle("hidden");
+      });
       document.getElementById("retryQuizBtn").addEventListener("click", () => startQuiz(course));
       document.getElementById("goCourseFromSummary").addEventListener("click", () => openCourseLesson(course === "mixed" ? state.course : course));
     }
@@ -7904,8 +8030,7 @@ function executeMySqlScript(sqlSrc) {
     document.getElementById("quizBackHomeBtn").addEventListener("click", () => setView("catalog"));
     document.getElementById("quizBackLessonBtn").addEventListener("click", () => openCourseLesson(state.course));
     document.getElementById("resumeBtn").addEventListener("click", () => openCourseLesson(state.course));
-    document.getElementById("heroQuizBtn").addEventListener("click", () => openQuizCenter(state.course));
-    document.getElementById("navQuizBtn").addEventListener("click", () => openQuizCenter(state.course));
+    document.getElementById("heroQuizBtn").addEventListener("click", () => openQuizCenter());
     document.getElementById("lessonGoQuizBtn").addEventListener("click", () => openQuizCenter(state.course));
 
     menuBtn.addEventListener("click", () => {
@@ -7941,16 +8066,8 @@ function executeMySqlScript(sqlSrc) {
       save();
       syncAppearance();
       if (state.view === "catalog") renderCatalog();
-    });
-    document.getElementById("fsInc").addEventListener("click", () => {
-      state.fs = Math.min(24, state.fs + 1);
-      save();
-      syncAppearance();
-    });
-    document.getElementById("fsDec").addEventListener("click", () => {
-      state.fs = Math.max(15, state.fs - 1);
-      save();
-      syncAppearance();
+      else if (state.view === "articles") renderArticles();
+      else if (state.view === "article" && state.articleSlug) openArticleReader(state.articleSlug);
     });
 
     document.getElementById("doneToggle").addEventListener("click", () => {
@@ -7968,7 +8085,7 @@ function executeMySqlScript(sqlSrc) {
       btn.addEventListener("click", () => {
         const dest = btn.dataset.nav || btn.dataset.footerNav;
         if (dest === "articles") setView("articles");
-        else if (dest === "quiz") openQuizCenter(state.course);
+        else if (dest === "quiz") openQuizCenter();
         else if (dest === "courses") {
           setView("catalog");
           setTimeout(() => document.getElementById("coursesAnchor")?.scrollIntoView({ behavior: "smooth" }), 60);
@@ -7985,6 +8102,12 @@ function executeMySqlScript(sqlSrc) {
       state.uiLang = state.uiLang === "en" ? "km" : "en";
       save();
       applyUiLanguage();
+      const activeSection = document.querySelector("main:not(.hidden), section:not(.hidden), div#lessonView:not(.hidden)");
+      if (activeSection) {
+        activeSection.classList.remove("anim-enter");
+        void activeSection.offsetWidth;
+        activeSection.classList.add("anim-enter");
+      }
     });
 
     // Initial Boot + Hash Routing support
