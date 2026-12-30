@@ -1978,6 +1978,133 @@
     .ckl-footer-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin: 0 0 10px; }
     .ckl-footer-copy { color: var(--muted); font-size: 0.8rem; opacity: 0.85; }
     .ckl-footer-col { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+    /* ================= v27 UI REFINEMENTS ================= */
+    .stat-box { overflow: hidden; min-width: 0; }
+    .stat-lbl { white-space: normal !important; overflow-wrap: break-word; line-height: 1.45; }
+
+    /* Left-side Icon-Only Sidebar Toggle (Open on left edge, X inside left sidebar) */
+    .sb-left-open-btn {
+      position: fixed;
+      top: 74px;
+      left: 16px;
+      z-index: 95;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+      transition: all 0.18s ease;
+    }
+    .sb-left-open-btn:hover {
+      border-color: #3b82f6;
+      color: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .sb-close-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .sb-close-icon-btn:hover {
+      border-color: #3b82f6;
+      color: #2563eb;
+      background: rgba(59, 130, 246, 0.08);
+    }
+    body.sidebar-closed .workspace {
+      padding-left: 72px;
+    }
+    @media (max-width: 720px) {
+      body.sidebar-closed .workspace {
+        padding-top: 66px;
+        padding-left: 16px;
+      }
+    }
+
+    /* Cleaner, Lighter English & Title Weights (Not overly big/bold) */
+    .hero-title {
+      font-size: clamp(1.72rem, 3.1vw, 2.55rem) !important;
+      font-weight: 700 !important;
+    }
+    [data-ui-lang="en"] .hero-title {
+      font-size: clamp(1.65rem, 2.9vw, 2.38rem) !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.01em !important;
+    }
+    [data-ui-lang="en"] .c-card-title,
+    [data-ui-lang="en"] .art-card-title,
+    [data-ui-lang="en"] .sec-heading,
+    [data-ui-lang="en"] .md-article h1,
+    [data-ui-lang="en"] .art-title,
+    [data-ui-lang="en"] .hero-btn,
+    [data-ui-lang="en"] .c-open-btn,
+    [data-ui-lang="en"] .stat-val {
+      font-weight: 600 !important;
+    }
+    [data-ui-lang="en"] .nav-tab,
+    [data-ui-lang="en"] .filter-pill,
+    [data-ui-lang="en"] .c-quiz-btn {
+      font-weight: 500 !important;
+    }
+
+    /* Crisp Inline SVG Icons inside Action Buttons & Footer */
+    .c-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .yt-open, .done-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quiz-empty-ico {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: rgba(59, 130, 246, 0.1);
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [data-theme="dark"] .quiz-empty-ico { color: #60a5fa; }
+    .quiz-empty-ico svg { width: 26px; height: 26px; }
+    .ckl-footer-tech-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ft-tech-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ft-tech-ico svg { width: 17px; height: 17px; }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -1998,16 +2125,7 @@
         <button type="button" class="nav-tab" id="tabQuiz" data-nav="quiz">តេស្ត</button>
       </nav>
 
-      <button type="button" id="backCatalogBtn" class="nav-btn hidden">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-        <span id="backCatalogTxt">វគ្គសិក្សាទាំងអស់</span>
-      </button>
-      <button type="button" id="menuBtn" class="nav-btn hidden">
-        <span id="menuIcon"></span>
-        <span id="menuLabel">ម៉ឺនុយមេរៀន</span>
-      </button>
 
-      <select id="courseQuickSelect" class="course-select hidden" aria-label="Switch course"></select>
     </div>
 
     <div class="nav-right">
@@ -2024,7 +2142,7 @@
       <div class="ckl-bg-orb orb-1" aria-hidden="true"></div>
       <div class="ckl-bg-orb orb-2" aria-hidden="true"></div>
       <div class="ckl-hero-inner">
-        <span id="heroTagTxt" class="hero-tag">បណ្តុះបណ្តាល Full-Stack Developer • Khmer &amp; English UI</span>
+        <span id="heroTagTxt" class="hero-tag">បណ្តុះបណ្តាល Full-Stack Developer • ភាសាខ្មែរ &amp; English</span>
         <h1 id="heroTitleHtml" class="hero-title">រៀនសរសេរកូដ និងអនុវត្តផ្ទាល់ <span class="tfd-accent">កម្រិតអាជីព Full-Stack</span></h1>
         <p id="heroSubTxt" class="hero-sub">វេទិកាសិក្សាឥតគិតថ្លៃ៖ មេរៀន A–Z អត្ថបទបច្ចេកទេស ប្រអប់ Run កូដផ្ទាល់លើ Web និងតេស្តសមត្ថភាព។</p>
         <div class="hero-actions">
@@ -2049,7 +2167,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-val">16 Engines</div>
-          <div id="statEngLbl" class="stat-lbl">Run HTML, React, Laravel, Git, JWT, SQL, C#, Py, Mongo...</div>
+          <div id="statEngLbl" class="stat-lbl">សាកល្បងកូដផ្ទាល់</div>
         </div>
       </div>
     </section>
@@ -2097,11 +2215,16 @@
   <!-- ================= 2. LESSON WORKSPACE ================= -->
   <div id="overlay" class="overlay"></div>
 
+  <button type="button" id="sidebarLeftOpenBtn" class="sb-left-open-btn hidden" title="Open Lessons" aria-label="Open menu"></button>
+
   <aside class="sidebar hidden" id="sidebar">
     <div class="sb-top">
       <div class="sb-course-hdr">
         <span id="sbCourseTitle">វគ្គសិក្សា</span>
-        <span id="sbCourseTotal">0 មេរៀន</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span id="sbCourseTotal">0 មេរៀន</span>
+          <button type="button" id="sidebarCloseIconBtn" class="sb-close-icon-btn" title="Close Menu" aria-label="Close menu"></button>
+        </div>
       </div>
       <input type="text" id="searchInput" class="sb-search" placeholder="ស្វែងរកមេរៀនក្នុងវគ្គនេះ..." />
       <div class="sb-tools">
@@ -2183,11 +2306,9 @@
         </div>
       </div>
       <div>
-        <h4 class="ckl-footer-heading">បច្ចេកវិទ្យា &amp; GitHub</h4>
-        <p class="ckl-footer-desc">HTML5, CSS3, JavaScript, React, C#, Python, MySQL, MongoDB, Node, Next.js, Angular, PHP, Laravel, Git, JWT &amp; ABA PayWay KHQR</p>
-        <div class="footer-links">
-          <a href="https://github.com/LengSopheaktra/KhmerDev-Academy" target="_blank">GitHub Repository ↗</a>
-        </div>
+        <h4 class="ckl-footer-heading">បច្ចេកវិទ្យាគោល</h4>
+        <p class="ckl-footer-desc">HTML5, CSS3, JavaScript, React, C#, Python, MySQL, MongoDB, Node, Next.js, Angular, PHP, Laravel, Git, JWT &amp; PayWay</p>
+        <div id="footerTechIcons" class="ckl-footer-tech-icons"></div>
       </div>
     </div>
   </footer>
@@ -2213,10 +2334,10 @@
         <div class="pw-meta" id="pwMetaInfo"></div>
         <div class="pw-actions">
           <label class="pw-btn pw-btn-upload" style="cursor:pointer;">
-            📤 ភ្ជាប់រូបភាព My ABA QR ផ្ទាល់ខ្លួន (Upload QR)
+            ភ្ជាប់រូបភាព My ABA QR ផ្ទាល់ខ្លួន (Upload QR)
             <input type="file" id="pwUploadInput" accept="image/*" style="display:none;" />
           </label>
-          <button type="button" class="pw-btn pw-btn-pay" id="pwSimulatePaidBtn">✓ Simulate Scan &amp; Verify (check-transaction-2)</button>
+          <button type="button" class="pw-btn pw-btn-pay" id="pwSimulatePaidBtn">Simulate Scan &amp; Verify (check-transaction-2)</button>
         </div>
         <div class="pw-status-box hidden" id="pwStatusBox"></div>
       </div>
@@ -2300,7 +2421,10 @@
       moon: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
       menu: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
       close: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
-      check: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+      check: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      arrow: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+      book: `<svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      globe: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
     };
 
     function escHtml(s) {
@@ -7694,11 +7818,11 @@ function executeMySqlScript(sqlSrc) {
       km: {
         navHome: "ទំព័រដើម", navCourses: "វគ្គសិក្សា", navArticles: "អត្ថបទ", navQuiz: "តេស្ត",
         allCoursesBtn: "វគ្គសិក្សាទាំងអស់", quizPill: "ធ្វើតេស្ត", langSwitchBtn: "English",
-        heroTag: "បណ្តុះបណ្តាល Full-Stack Developer • ភាសាខ្មែរ & English UI",
+        heroTag: "បណ្តុះបណ្តាល Full-Stack Developer • ភាសាខ្មែរ & English",
         heroTitleHtml: `រៀនសរសេរកូដ និងអនុវត្តផ្ទាល់ <span class="tfd-accent">កម្រិតអាជីព Full-Stack</span>`,
         heroSub: "វេទិកាសិក្សាឥតគិតថ្លៃ៖ មេរៀន A–Z អត្ថបទបច្ចេកទេស ប្រអប់ Run កូដផ្ទាល់លើ Web និងតេស្តសមត្ថភាព។",
         heroArticlesBtn: "អានអត្ថបទ (/articles)", heroQuizBtn: "តេស្តសមត្ថភាព",
-        statCoursesLbl: "វគ្គសិក្សាពេញលេញ", statDoneLbl: "មេរៀនបានបញ្ចប់", statQuizLbl: "តេស្តបានឆ្លងកាត់",
+        statCoursesLbl: "វគ្គសិក្សាពេញលេញ", statDoneLbl: "មេរៀនបានបញ្ចប់", statQuizLbl: "តេស្តបានឆ្លងកាត់", statEngLbl: "សាកល្បងកូដផ្ទាល់",
         secCoursesTitle: "វគ្គសិក្សាទាំងអស់ (All Courses)",
         globalSearchPh: "ស្វែងរកមេរៀនទូទាំង ១៧ វគ្គ (ឧ. Flexbox, React, Laravel, JWT, git reflog)...",
         homeArticlesHeading: "អត្ថបទបច្ចេកទេសថ្មីៗ (Featured Articles)",
@@ -7709,11 +7833,11 @@ function executeMySqlScript(sqlSrc) {
         artSearchPh: "ស្វែងរកអត្ថបទ (ឧ. JWT, POS, Laravel, Grid)...",
         readerBackBtn: "← ត្រឡប់ទៅអត្ថបទទាំងអស់",
         readArticleLink: "អានអត្ថបទ →", minRead: "នាទីអាន", openCourseShort: "ចូលរៀន",
-        launchSandbox: "▶ បើកអនុវត្តផ្ទាល់ក្នុងវគ្គសិក្សានេះ →",
+        launchSandbox: "បើកអនុវត្តផ្ទាល់ក្នុងវគ្គសិក្សានេះ →",
         openMenu: "បើកម៉ឺនុយ", closeMenu: "បិទម៉ឺនុយ",
         lessonWord: "មេរៀន", lessonsWord: "មេរៀន", questionsWord: "សំណួរ", startLearn: "ចូលរៀន", takeTest: "ធ្វើតេស្ត",
         resumePrefix: "បន្តរៀន៖", lessonNumPrefix: "មេរៀនទី",
-        ytWatch: "▶ មើលវីដេអូដើម", markDone: "សម្គាល់ថាចេះហើយ", markedDone: "✓ ចេះហើយ",
+        ytWatch: "មើលវីដេអូដើម", markDone: "សម្គាល់ថាចេះហើយ", markedDone: "ចេះហើយ",
         prevDir: "← មេរៀនមុន", nextDir: "មេរៀនបន្ទាប់ →",
         quizCtaTitle: "រៀនចប់មេរៀននេះហើយ ចង់សាកល្បងតេស្តទេ?",
         quizCtaSub: "ធ្វើតេស្តពហុជ្រើសរើសជាមួយការពន្យល់ចម្លើយភ្លាមៗជាភាសាខ្មែរ",
@@ -7728,11 +7852,11 @@ function executeMySqlScript(sqlSrc) {
       en: {
         navHome: "Home", navCourses: "Courses", navArticles: "Articles", navQuiz: "Quizzes",
         allCoursesBtn: "All Courses", quizPill: "Take Quiz", langSwitchBtn: "ភាសាខ្មែរ",
-        heroTag: "Full-Stack Engineering Portal • Bilingual Khmer & English UI",
+        heroTag: "Full-Stack Engineering Portal • Khmer & English",
         heroTitleHtml: `Master Full-Stack Coding &amp; <span class="tfd-accent">Real-World Engineering</span>`,
         heroSub: "Free interactive developer academy: A–Z courses, technical articles, 16 live in-browser code sandboxes, and self-paced quizzes.",
         heroArticlesBtn: "Browse Articles", heroQuizBtn: "Quiz Center",
-        statCoursesLbl: "Complete Courses", statDoneLbl: "Lessons Completed", statQuizLbl: "Quizzes Passed",
+        statCoursesLbl: "Complete Courses", statDoneLbl: "Lessons Completed", statQuizLbl: "Quizzes Passed", statEngLbl: "Interactive Code Lab",
         secCoursesTitle: "Course Catalog (17 Tracks)",
         globalSearchPh: "Search across 743 lessons (e.g. Flexbox, React Hooks, Laravel, JWT, git reflog)...",
         homeArticlesHeading: "Featured Technical Articles",
@@ -7743,11 +7867,11 @@ function executeMySqlScript(sqlSrc) {
         artSearchPh: "Search articles (e.g. JWT, POS, Laravel, Grid)...",
         readerBackBtn: "← Back to All Articles",
         readArticleLink: "Read Article →", minRead: "min read", openCourseShort: "Open Course",
-        launchSandbox: "▶ Launch Interactive Course Sandbox →",
+        launchSandbox: "Launch Interactive Course Sandbox →",
         openMenu: "Open Menu", closeMenu: "Hide Menu",
         lessonWord: "Lesson", lessonsWord: "lessons", questionsWord: "questions", startLearn: "Start Course", takeTest: "Quiz",
         resumePrefix: "Continue:", lessonNumPrefix: "Lesson",
-        ytWatch: "▶ Watch Source Video", markDone: "Mark Completed", markedDone: "✓ Completed",
+        ytWatch: "Watch Source Video", markDone: "Mark Completed", markedDone: "Completed",
         prevDir: "← Previous Lesson", nextDir: "Next Lesson →",
         quizCtaTitle: "Ready to test your knowledge on this topic?",
         quizCtaSub: "Take the interactive multiple-choice quiz with instant explanations.",
@@ -7794,18 +7918,17 @@ function executeMySqlScript(sqlSrc) {
     const quizView = document.getElementById("quizView");
     const sidebarEl = document.getElementById("sidebar");
     const overlayEl = document.getElementById("overlay");
-    const backCatalogBtn = document.getElementById("backCatalogBtn");
-    const menuBtn = document.getElementById("menuBtn");
-    const menuIcon = document.getElementById("menuIcon");
-    const menuLabel = document.getElementById("menuLabel");
-    const courseQuickSelect = document.getElementById("courseQuickSelect");
+    const sidebarLeftOpenBtn = document.getElementById("sidebarLeftOpenBtn");
+    const sidebarCloseIconBtn = document.getElementById("sidebarCloseIconBtn");
     const progBadge = document.getElementById("progBadge");
-
-    // Populate course quick selector dropdown
-    courseQuickSelect.innerHTML = COURSE_META.map((m) =>
-      `<option value="${m.id}">${m.title} (${COURSES[m.id].total})</option>`
-    ).join("");
-    courseQuickSelect.addEventListener("change", (e) => openCourseLesson(e.target.value));
+    if (sidebarLeftOpenBtn) sidebarLeftOpenBtn.innerHTML = DEV_SVGS.menu;
+    if (sidebarCloseIconBtn) sidebarCloseIconBtn.innerHTML = DEV_SVGS.close;
+    const footerIconsEl = document.getElementById("footerTechIcons");
+    if (footerIconsEl) {
+      footerIconsEl.innerHTML = ["js", "htmlcss", "react", "cs", "py", "mysql", "mongo", "ng", "laravel", "git"]
+        .map((id) => `<span class="ft-tech-ico" title="${id.toUpperCase()}">${DEV_SVGS[id] || ""}</span>`)
+        .join("");
+    }
 
     function t(key) {
       const dict = I18N[state.uiLang] || I18N.km;
@@ -7815,11 +7938,13 @@ function executeMySqlScript(sqlSrc) {
     function applyUiLanguage() {
       const lang = state.uiLang === "en" ? "en" : "km";
       const d = I18N[lang];
+      document.documentElement.setAttribute("data-ui-lang", lang);
       document.getElementById("tabHome").textContent = d.navHome;
       document.getElementById("tabCourses").textContent = d.navCourses;
       document.getElementById("tabArticles").textContent = d.navArticles;
       document.getElementById("tabQuiz").textContent = d.navQuiz;
-      document.getElementById("backCatalogTxt").textContent = d.allCoursesBtn;
+      const se = document.getElementById("statEngLbl");
+      if (se) se.textContent = d.statEngLbl;
       const ltBtn = document.getElementById("langToggleBtn");
       if (ltBtn) {
         ltBtn.querySelector(".l-seg.km")?.classList.toggle("active", lang === "km");
@@ -7845,7 +7970,7 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("artSearchInput").placeholder = d.artSearchPh;
       document.getElementById("readerBackBtn").textContent = d.readerBackBtn;
 
-      document.getElementById("ytBtn").textContent = d.ytWatch;
+      document.getElementById("ytBtn").innerHTML = `${DEV_SVGS.play} <span>${escHtml(d.ytWatch)}</span>`;
       const ctaT = document.querySelector(".ltc-title"); if (ctaT) ctaT.textContent = d.quizCtaTitle;
       const ctaS = document.querySelector(".ltc-sub"); if (ctaS) ctaS.textContent = d.quizCtaSub;
       const ctaB = document.getElementById("lessonGoQuizBtn"); if (ctaB) ctaB.textContent = d.quizCtaBtn;
@@ -7878,10 +8003,10 @@ function executeMySqlScript(sqlSrc) {
     }
 
     function syncSidebar() {
-      const showSidebar = state.view === "lesson" && state.sidebarOpen;
+      const inLesson = state.view === "lesson";
+      const showSidebar = inLesson && state.sidebarOpen;
       document.body.classList.toggle("sidebar-closed", !showSidebar);
-      menuIcon.innerHTML = state.sidebarOpen ? DEV_SVGS.close : DEV_SVGS.menu;
-      menuLabel.textContent = state.sidebarOpen ? t("closeMenu") : t("openMenu");
+      if (sidebarLeftOpenBtn) sidebarLeftOpenBtn.classList.toggle("hidden", !inLesson || state.sidebarOpen);
     }
 
     function syncNavTabs(viewName) {
@@ -7905,11 +8030,8 @@ function executeMySqlScript(sqlSrc) {
       sidebarEl.classList.toggle("hidden", viewName !== "lesson");
       quizView.classList.toggle("hidden", viewName !== "quiz");
 
-      backCatalogBtn.classList.toggle("hidden", viewName === "catalog");
-      menuBtn.classList.toggle("hidden", viewName !== "lesson");
-      courseQuickSelect.classList.toggle("hidden", viewName !== "lesson");
       progBadge.classList.toggle("hidden", viewName !== "lesson");
-      document.getElementById("topNavTabs").classList.toggle("hidden", viewName === "lesson");
+      document.getElementById("topNavTabs").classList.remove("hidden");
 
       syncNavTabs(viewName);
       syncSidebar();
@@ -8113,7 +8235,7 @@ function executeMySqlScript(sqlSrc) {
               </div>
 
               <div class="c-card-foot">
-                <button type="button" class="c-open-btn" data-open-course="${m.id}">👉 ${t("startLearn")}</button>
+                <button type="button" class="c-open-btn" data-open-course="${m.id}"><span>${t("startLearn")}</span> ${DEV_SVGS.arrow}</button>
                 <button type="button" class="c-quiz-btn" data-quiz-course="${m.id}">${t("takeTest")}</button>
               </div>
             </div>
@@ -8321,7 +8443,7 @@ function executeMySqlScript(sqlSrc) {
                 const hasHtml = rx.renderedHtml && rx.renderedHtml.trim().length > 0;
                 if (hasHtml) {
                   outEl.innerHTML = (logTxt ? `<div style="margin-bottom:8px;white-space:pre-wrap;">▶ React Console Output:\n${escHtml(logTxt)}</div>` : "")
-                    + `<div class="hc-preview-shell"><div class="hc-preview-top"><span>⚛ React Rendered UI Preview</span><span>JSX + Hooks</span></div><iframe class="hc-iframe" style="min-height:140px;" sandbox="allow-scripts"></iframe></div>`;
+                    + `<div class="hc-preview-shell"><div class="hc-preview-top"><span style="display:inline-flex;align-items:center;gap:6px;"><span class="ico">${DEV_SVGS.react}</span> React Rendered UI Preview</span><span>JSX + Hooks</span></div><iframe class="hc-iframe" style="min-height:140px;" sandbox="allow-scripts"></iframe></div>`;
                   const ifr = outEl.querySelector("iframe.hc-iframe");
                   if (ifr) ifr.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:12px;font-family:system-ui,-apple-system,'Kantumruy Pro',sans-serif;color:#0f172a;background:#fff;line-height:1.5;}</style></head><body>${rx.renderedHtml}</body></html>`;
                 } else {
@@ -8336,7 +8458,7 @@ function executeMySqlScript(sqlSrc) {
           if (lang === "htmlcss") {
             try {
               const hc = executeHtmlCssScript(ta.value);
-              outEl.innerHTML = `<div style="margin-bottom:6px;white-space:pre-wrap;">▶ Live HTML5 & CSS3 Preview:\n${escHtml(hc.summary)}</div><div class="hc-preview-shell"><div class="hc-preview-top"><span>🌐 Browser Live Preview (Editable!)</span><span>${hc.tagCount} tags · ${hc.ruleCount} CSS rules</span></div><iframe class="hc-iframe" sandbox="allow-scripts allow-modals"></iframe></div>`;
+              outEl.innerHTML = `<div style="margin-bottom:6px;white-space:pre-wrap;">▶ Live HTML5 & CSS3 Preview:\n${escHtml(hc.summary)}</div><div class="hc-preview-shell"><div class="hc-preview-top"><span style="display:inline-flex;align-items:center;gap:6px;">${DEV_SVGS.globe} Browser Live Preview</span><span>${hc.tagCount} tags · ${hc.ruleCount} CSS rules</span></div><iframe class="hc-iframe" sandbox="allow-scripts allow-modals"></iframe></div>`;
               const ifr = outEl.querySelector("iframe.hc-iframe");
               if (ifr) ifr.srcdoc = hc.docHtml;
             } catch (err) { outEl.style.color = "#fca5a5"; outEl.textContent = "HTML/CSS Error: " + err.message; }
@@ -8454,7 +8576,7 @@ function executeMySqlScript(sqlSrc) {
       const doneBtn = document.getElementById("doneToggle");
       const curDone = !!doneMap[curIdx];
       doneBtn.classList.toggle("is-done", curDone);
-      doneBtn.textContent = curDone ? "✓ ចេះរួចរាល់" : "សម្គាល់ថាចេះហើយ";
+      doneBtn.innerHTML = curDone ? `${DEV_SVGS.check} <span>${escHtml(t("markedDone"))}</span>` : escHtml(t("markDone"));
     }
 
     function renderSidebarForCourse() {
@@ -8464,7 +8586,7 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("sbCourseTotal").textContent = cObj.total + " មេរៀន";
       document.getElementById("sbScroll").innerHTML = cObj.sidebar;
       document.getElementById("searchInput").value = "";
-      courseQuickSelect.value = cKey;
+
 
       document.querySelectorAll(".nav-item").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -8633,7 +8755,7 @@ function executeMySqlScript(sqlSrc) {
         const cTitle = isEn ? (COURSE_EN[targetCourse]?.title || targetCourse) : (COURSE_META.find((m) => m.id === targetCourse)?.title || targetCourse);
         card.innerHTML = `
           <div style="text-align:center; padding: 24px 12px;">
-            <div style="font-size:2.2rem; margin-bottom:10px;">📚</div>
+            <div class="quiz-empty-ico">${DEV_SVGS.book}</div>
             <h3 style="font-size:1.25rem; margin-bottom:8px;">${isEn ? "Learn at least 1 lesson first to unlock this Quiz" : "មិនទាន់មានមេរៀនដែលបានរៀនក្នុងវគ្គនេះទេ"}</h3>
             <p style="color:var(--muted); max-width:520px; margin:0 auto 20px;">
               ${isEn ? `Quizzes are generated automatically from lessons you study in ${escHtml(cTitle)}.` : `មជ្ឈមណ្ឌលតេស្តបង្កើតសំណួរតែពីមេរៀនដែលអ្នកបានរៀនក្នុង «${escHtml(cTitle)}» ប៉ុណ្ណោះ ដើម្បីកុំឱ្យសំណួរចេញហួសអ្វីដែលបានរៀន!`}
@@ -8752,18 +8874,26 @@ function executeMySqlScript(sqlSrc) {
 
     // ================= GLOBAL EVENT WIRING =================
     document.getElementById("brandHomeBtn").addEventListener("click", () => setView("catalog"));
-    backCatalogBtn.addEventListener("click", () => setView("catalog"));
     document.getElementById("quizBackHomeBtn").addEventListener("click", () => setView("catalog"));
     document.getElementById("quizBackLessonBtn").addEventListener("click", () => openCourseLesson(state.course));
     document.getElementById("resumeBtn").addEventListener("click", () => openCourseLesson(state.course));
     document.getElementById("heroQuizBtn").addEventListener("click", () => openQuizCenter());
     document.getElementById("lessonGoQuizBtn").addEventListener("click", () => openQuizCenter(state.course));
 
-    menuBtn.addEventListener("click", () => {
-      state.sidebarOpen = !state.sidebarOpen;
-      save();
-      syncSidebar();
-    });
+    if (sidebarLeftOpenBtn) {
+      sidebarLeftOpenBtn.addEventListener("click", () => {
+        state.sidebarOpen = true;
+        save();
+        syncSidebar();
+      });
+    }
+    if (sidebarCloseIconBtn) {
+      sidebarCloseIconBtn.addEventListener("click", () => {
+        state.sidebarOpen = false;
+        save();
+        syncSidebar();
+      });
+    }
     overlayEl.addEventListener("click", () => {
       state.sidebarOpen = false;
       save();
