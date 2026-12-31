@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KhmerDev Academy — បណ្ណាល័យសិក្សាសរសេរកូដ និងធ្វើតេស្តភាសាខ្មែរ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M20 22l6-6-6-6M12 10l-6 6 6 6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -2675,6 +2676,142 @@
         border-radius: 8px;
       }
     }
+
+    /* ================= v36 PRO LEARNING EXPERIENCE POLISH ================= */
+    .lsb-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lsb-bm-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .lsb-bm-btn:hover {
+      background: rgba(37, 99, 235, 0.09);
+      color: #2563eb;
+    }
+    .lsb-bm-btn.active {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.12);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .lsb-bm-btn.active {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.34);
+    }
+    .nav-item.bm-les::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    /* Hairline Reading Progress Bar at Bottom of Sticky Sub-bar */
+    .read-prog-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa, #8b5cf6);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Highlighted Search Match */
+    mark.sr-hl {
+      background: rgba(59, 130, 246, 0.2);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Subtle Back-to-Top Pill stacked neatly above Contact Us */
+    .back-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 60px;
+      z-index: 102;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+    [data-theme="dark"] .back-top-btn {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: #334155;
+    }
+    .back-top-btn:hover {
+      border-color: #3b82f6;
+      color: #2563eb;
+      transform: translateY(-2px);
+    }
+    .back-top-btn svg { width: 16px; height: 16px; }
+    @media (max-width: 960px) {
+      .back-top-btn {
+        right: 12px;
+        bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    /* Clean Non-Blocking Toast Pill */
+    .toast-host {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 200;
+      pointer-events: none;
+    }
+    @media (max-width: 960px) {
+      .toast-host { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+    }
+    .toast-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+      animation: uiSlideFade 0.18s ease both;
+    }
+    [data-theme="dark"] .toast-pill {
+      background: #1e293b;
+      border-color: #475569;
+    }
+    .toast-pill .ico { color: #34d399; }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -2811,7 +2948,11 @@
         <span class="lsb-sep" aria-hidden="true">&rsaquo;</span>
         <span id="subbarLesson" class="lsb-lesson">...</span>
       </div>
-      <span id="subbarStep" class="lsb-step">1 / 1</span>
+      <div class="lsb-right">
+        <button type="button" id="lessonBookmarkBtn" class="lsb-bm-btn" title="Bookmark Lesson" aria-label="Bookmark lesson"></button>
+        <span id="subbarStep" class="lsb-step">1 / 1</span>
+      </div>
+      <div id="readProgBar" class="read-prog-bar" aria-hidden="true"></div>
     </div>
     <div class="lesson-body-pad">
     <article class="md-article">
@@ -2820,6 +2961,7 @@
           <span id="coursePill" class="pill pill-course"></span>
           <span id="partPill" class="pill pill-part"></span>
           <span id="kindPill" class="pill pill-les"></span>
+          <span id="readTimePill" class="pill pill-part"></span>
         </div>
         <div class="art-actions">
           <a id="ytBtn" href="#" target="_blank" class="yt-open">▶ មើលវីដេអូដើម</a>
@@ -2937,6 +3079,11 @@
     </button>
   </div>
 
+  <button type="button" id="backTopBtn" class="back-top-btn hidden" title="Back to Top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
   <!-- ================= INTERACTIVE ABA PAYWAY KHQR POPUP ================= -->
   <div id="paywayQrModal" class="pw-backdrop hidden">
     <div class="pw-modal">
@@ -2982,6 +3129,7 @@
       idx: { js: 0, htmlcss: 0, react: 0, php: 0, laravel: 0, git: 0, jwt: 0, mysql: 0, nodejs: 0, nextjs: 0, payway: 0, cpp: 0, cs: 0, py: 0, mongo: 0, ng: 0, fs: 0 },
       done: { js: {}, htmlcss: {}, react: {}, php: {}, laravel: {}, git: {}, jwt: {}, mysql: {}, nodejs: {}, nextjs: {}, payway: {}, cpp: {}, cs: {}, py: {}, mongo: {}, ng: {}, fs: {} },
       quizBest: {}, // { js: 80, ... }
+      bookmarks: {}, // { js: { 0: true } }
       theme: "light",
       uiLang: "km", // "km" | "en"
       trackFilter: "all",
@@ -3006,6 +3154,7 @@
         state.idx = Object.assign({ js: 0, htmlcss: 0, react: 0, php: 0, laravel: 0, git: 0, jwt: 0, mysql: 0, nodejs: 0, nextjs: 0, payway: 0, cpp: 0, cs: 0, py: 0, mongo: 0, ng: 0, fs: 0 }, saved.idx || {});
         state.done = Object.assign({ js: {}, htmlcss: {}, react: {}, php: {}, laravel: {}, git: {}, jwt: {}, mysql: {}, nodejs: {}, nextjs: {}, payway: {}, cpp: {}, cs: {}, py: {}, mongo: {}, ng: {}, fs: {} }, saved.done || {});
         state.quizBest = saved.quizBest || {};
+        state.bookmarks = saved.bookmarks || {};
         if (!saved.fsUpgradedV12) {
           state.fs = Math.max(18, Number(state.fs) || 18);
           state.fsUpgradedV12 = true;
@@ -3049,7 +3198,9 @@
       check: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
       arrow: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
       book: `<svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-      globe: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+      globe: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      bookmark: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+      bookmarkFill: `<svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
     };
 
     function escHtml(s) {
@@ -8873,6 +9024,10 @@ function executeMySqlScript(sqlSrc) {
         const cTitle = isEn ? (COURSE_EN[m.id]?.title || m.title) : m.title;
         const cSub = isEn ? (COURSE_EN[m.id]?.sub || m.subtitle) : m.subtitle;
         const cLvl = isEn ? (COURSE_EN[m.id]?.level || m.level) : m.level;
+        const curLes = state.idx[m.id] || 0;
+        const ctaText = (doneCnt > 0 || curLes > 0)
+          ? (isEn ? `Resume Lesson ${curLes + 1}` : `បន្តមេរៀនទី ${curLes + 1}`)
+          : t("startLearn");
 
         return `
           <article class="c-card ckl-card" data-open-course="${m.id}" style="--c-accent:${accent}; --c-bg:${bgTint};">
@@ -8897,7 +9052,7 @@ function executeMySqlScript(sqlSrc) {
               </div>
 
               <div class="c-card-foot">
-                <button type="button" class="c-open-btn" data-open-course="${m.id}"><span>${t("startLearn")}</span> ${DEV_SVGS.arrow}</button>
+                <button type="button" class="c-open-btn" data-open-course="${m.id}"><span>${escHtml(ctaText)}</span> ${DEV_SVGS.arrow}</button>
                 <button type="button" class="c-quiz-btn" data-quiz-course="${m.id}">${t("takeTest")}</button>
               </div>
             </div>
@@ -8949,12 +9104,17 @@ function executeMySqlScript(sqlSrc) {
       box.innerHTML = `
         <div class="gr-title">លទ្ធផលស្វែងរក (${hits.length} មេរៀន):</div>
         <div class="gr-grid">
-          ${top.map((h) => `
-            <button type="button" class="gr-item" data-jump-c="${h.cId}" data-jump-i="${h.idx}">
-              <span class="gr-course">${escHtml(h.cTitle)} • ${escHtml(h.ts)}</span>
-              <span class="gr-name">${escHtml(h.title)}</span>
-            </button>
-          `).join("")}
+          ${top.map((h) => {
+            const safeTitle = escHtml(h.title);
+            const qRe = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+            const hlTitle = safeTitle.replace(qRe, '<mark class="sr-hl">$1</mark>');
+            return `
+              <button type="button" class="gr-item" data-jump-c="${h.cId}" data-jump-i="${h.idx}">
+                <span class="gr-course" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico-sm">${DEV_SVGS[h.cId] || ""}</span><span>${escHtml(SIDEBAR_SHORT_NAMES[state.uiLang === "en" ? "en" : "km"]?.[h.cId] || h.cTitle)} &middot; ${escHtml(h.ts || ("#" + (h.idx + 1)))}</span></span>
+                <span class="gr-name">${hlTitle}</span>
+              </button>
+            `;
+          }).join("")}
         </div>
       `;
       box.querySelectorAll("[data-jump-c]").forEach((btn) => {
@@ -9031,7 +9191,8 @@ function executeMySqlScript(sqlSrc) {
         copyBtn.addEventListener("click", () => {
           navigator.clipboard.writeText(ta.value).then(() => {
             copyBtn.innerHTML = DEV_SVGS.check + "<span>Copied</span>";
-            setTimeout(() => (copyBtn.innerHTML = DEV_SVGS.copy + "<span>Copy</span>"), 1100);
+            showToast(state.uiLang === "en" ? "Code copied to clipboard" : "បានចម្លងកូដរួចរាល់");
+            setTimeout(() => (copyBtn.innerHTML = DEV_SVGS.copy + "<span>Copy</span>"), 1300);
           });
         });
 
@@ -9239,6 +9400,17 @@ function executeMySqlScript(sqlSrc) {
       const curDone = !!doneMap[curIdx];
       doneBtn.classList.toggle("is-done", curDone);
       doneBtn.innerHTML = curDone ? `${DEV_SVGS.check} <span>${escHtml(t("markedDone"))}</span>` : escHtml(t("markDone"));
+      const bmMap = state.bookmarks[cKey] || {};
+      const bmBtn = document.getElementById("lessonBookmarkBtn");
+      const isBm = !!bmMap[curIdx];
+      if (bmBtn) {
+        bmBtn.classList.toggle("active", isBm);
+        bmBtn.innerHTML = isBm ? DEV_SVGS.bookmarkFill : DEV_SVGS.bookmark;
+        bmBtn.title = isBm ? (state.uiLang === "en" ? "Bookmarked" : "បានរក្សាទុកមេរៀន") : (state.uiLang === "en" ? "Bookmark lesson" : "រក្សាទុកមេរៀន");
+      }
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("bm-les", !!bmMap[Number(btn.dataset.idx)]);
+      });
     }
 
     function updateSidebarHeader() {
@@ -9303,6 +9475,10 @@ function executeMySqlScript(sqlSrc) {
       if (sbL) sbL.textContent = p.menu || p.title;
       if (sbS) sbS.textContent = `${clamped + 1} / ${pages.length}`;
 
+      const plainWords = String(p.html || "").replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+      const estMins = Math.max(1, Math.round(plainWords / 140));
+      const rtPill = document.getElementById("readTimePill");
+      if (rtPill) rtPill.textContent = state.uiLang === "en" ? `~${estMins} min read` : `~${estMins} នាទីអាន`;
       document.getElementById("pageTitle").textContent = p.title;
       document.getElementById("pageBody").innerHTML = p.html;
 
@@ -9608,9 +9784,11 @@ function executeMySqlScript(sqlSrc) {
     document.getElementById("doneToggle").addEventListener("click", () => {
       const cKey = state.course;
       const curIdx = state.idx[cKey] || 0;
-      state.done[cKey][curIdx] = !state.done[cKey][curIdx];
+      const nowDone = !state.done[cKey][curIdx];
+      state.done[cKey][curIdx] = nowDone;
       save();
       syncProgressUI();
+      if (nowDone) showToast(state.uiLang === "en" ? "Lesson marked completed!" : "បានសម្គាល់ថាចេះហើយ!");
     });
 
     document.getElementById("prevBtn").addEventListener("click", () => showPage((state.idx[state.course] || 0) - 1, true));
@@ -9667,6 +9845,70 @@ function executeMySqlScript(sqlSrc) {
         }
       });
     })();
+
+    // ================= PRO LEARNING UX HELPERS (v36) =================
+    let toastTimer = null;
+    function showToast(msg) {
+      const host = document.getElementById("toastHost");
+      if (!host) return;
+      host.innerHTML = `<div class="toast-pill">${DEV_SVGS.check} <span>${escHtml(msg)}</span></div>`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { host.innerHTML = ""; }, 2000);
+    }
+
+    const bmBtnEl = document.getElementById("lessonBookmarkBtn");
+    if (bmBtnEl) {
+      bmBtnEl.addEventListener("click", () => {
+        const cKey = state.course;
+        const curIdx = state.idx[cKey] || 0;
+        state.bookmarks[cKey] = state.bookmarks[cKey] || {};
+        const nextVal = !state.bookmarks[cKey][curIdx];
+        state.bookmarks[cKey][curIdx] = nextVal;
+        save();
+        syncProgressUI();
+        showToast(nextVal
+          ? (state.uiLang === "en" ? "Lesson bookmarked" : "បានរក្សាទុកមេរៀន")
+          : (state.uiLang === "en" ? "Bookmark removed" : "បានដកចេញពីការរក្សាទុក"));
+      });
+    }
+
+    const backTopEl = document.getElementById("backTopBtn");
+    function updateScrollIndicators() {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (backTopEl) backTopEl.classList.toggle("hidden", y < 420);
+      const bar = document.getElementById("readProgBar");
+      if (bar && state.view === "lesson") {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((y / maxScroll) * 100)));
+        bar.style.width = pct + "%";
+      } else if (bar) {
+        bar.style.width = "0%";
+      }
+    }
+    window.addEventListener("scroll", updateScrollIndicators, { passive: true });
+    if (backTopEl) {
+      backTopEl.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
+
+    document.addEventListener("keydown", (ev) => {
+      const tag = (ev.target && ev.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        if (ev.key === "Escape") ev.target.blur();
+        return;
+      }
+      if ((ev.key === "/" || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k")) && state.view === "catalog") {
+        ev.preventDefault();
+        document.getElementById("globalSearchInput")?.focus();
+        return;
+      }
+      if (state.view === "lesson") {
+        if (ev.key === "ArrowLeft" && !ev.ctrlKey && !ev.metaKey) {
+          showPage((state.idx[state.course] || 0) - 1, true);
+        } else if (ev.key === "ArrowRight" && !ev.ctrlKey && !ev.metaKey) {
+          showPage((state.idx[state.course] || 0) + 1, true);
+        }
+      }
+    });
 
     // Initial Boot + Hash Routing support
     syncAppearance();
