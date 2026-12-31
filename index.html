@@ -2313,6 +2313,177 @@
       .ckl-card-banner { height: 94px; }
       .c-card-body { padding: 16px; }
     }
+
+    /* ================= v31 FLOATING CONTACT US + 5S HOP ANIMATION + HOVER TELEGRAM QR ================= */
+    @keyframes tgGentleHop5s {
+      0%, 84%, 100% { transform: translateY(0); }
+      89% { transform: translateY(-8px); }
+      93% { transform: translateY(0); }
+      96% { transform: translateY(-3px); }
+    }
+
+    .tg-contact-wrap {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 105;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    /* Invisible bridge so cursor stays active while moving between button and QR popover */
+    .tg-contact-wrap::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 42px;
+      width: 240px;
+      height: 18px;
+    }
+
+    .tg-float-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #229ED9, #0088cc);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 136, 204, 0.34);
+      animation: tgGentleHop5s 5s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .tg-float-btn:hover,
+    .tg-contact-wrap:hover .tg-float-btn,
+    .tg-contact-wrap.open .tg-float-btn {
+      animation-play-state: paused;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 136, 204, 0.44);
+      filter: brightness(1.06);
+    }
+    .tg-float-ico {
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tg-float-ico svg { width: 19px; height: 19px; }
+
+    .tg-qr-card {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 12px);
+      width: 242px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="dark"] .tg-qr-card {
+      background: rgba(30, 41, 59, 0.96);
+      border-color: #334155;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+    .tg-contact-wrap:hover .tg-qr-card,
+    .tg-contact-wrap:focus-within .tg-qr-card,
+    .tg-contact-wrap.open .tg-qr-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .tg-qr-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .tg-qr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(34, 158, 217, 0.12);
+      color: #0088cc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .tg-qr-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+    }
+
+    .tg-qr-box {
+      width: 164px;
+      height: 164px;
+      margin: 0 auto 10px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tg-qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tg-qr-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.48;
+      margin: 0 0 11px;
+    }
+    .tg-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .tg-open-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 960px) {
+      .tg-contact-wrap {
+        right: 14px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      }
+      .tg-float-btn {
+        padding: 9px 15px;
+        font-size: 0.82rem;
+      }
+    }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -2538,6 +2709,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= FLOATING CONTACT US + HOVER TELEGRAM QR ================= -->
+  <div id="tgContactWidget" class="tg-contact-wrap">
+    <div id="tgQrCard" class="tg-qr-card" role="dialog" aria-label="Telegram Contact QR">
+      <div class="tg-qr-top">
+        <span class="tg-qr-badge">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span id="tgQrCardTitle">Telegram Support</span>
+        </span>
+      </div>
+      <div id="tgQrSvgBox" class="tg-qr-box"></div>
+      <p id="tgQrSubTxt" class="tg-qr-sub">ស្កេន QR ឬចុចខាងក្រោមដើម្បីទាក់ទង Telegram</p>
+      <a id="tgOpenLink" href="https://t.me/lengsopheaktra" target="_blank" rel="noopener noreferrer" class="tg-open-btn">
+        <span id="tgOpenBtnTxt">បើក Telegram</span>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <button type="button" id="tgContactBtn" class="tg-float-btn" aria-haspopup="true" aria-expanded="false">
+      <span class="tg-float-ico">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      </span>
+      <span id="tgContactBtnTxt">Contact Us</span>
+    </button>
+  </div>
 
   <!-- ================= INTERACTIVE ABA PAYWAY KHQR POPUP ================= -->
   <div id="paywayQrModal" class="pw-backdrop hidden">
@@ -8071,7 +8267,7 @@ function executeMySqlScript(sqlSrc) {
         quizCenterTitle: "មជ្ឈមណ្ឌលតេស្តសមត្ថភាព (Learned Quiz)",
         quizBackLesson: "← ត្រឡប់ទៅមេរៀន",
         quizBackHome: "ទំព័រដើម",
-        footerTagline: "នាំយកបច្ចេកវិទ្យា Full-Stack សម្រាប់អ្នកសិក្សាកម្ពុជា",
+        footerTagline: "នាំយកបច្ចេកវិទ្យា Full-Stack សម្រាប់អ្នកសិក្សាកម្ពុជា", contactUsBtn: "Contact Us", tgCardTitle: "Telegram Contact", tgCardSub: "ស្កេន QR ឬចុចខាងក្រោមដើម្បីទាក់ទង", tgOpenBtn: "បើក Telegram",
         tracks: { all: "ទាំងអស់", frontend: "Frontend & UI", backend: "Backend & API", database: "Database SQL/NoSQL", fullstack: "Full-Stack & Security" },
         artCats: { all: "ទាំងអស់", frontend: "Frontend", backend: "Backend", database: "Database", security: "Security", devops: "Git & DevOps", fullstack: "Full-Stack" }
       },
@@ -8105,7 +8301,7 @@ function executeMySqlScript(sqlSrc) {
         quizCenterTitle: "Interactive Quiz (Based on Learned Lessons)",
         quizBackLesson: "← Back to Lesson",
         quizBackHome: "Home",
-        footerTagline: "Empowering Cambodian developers with practical Full-Stack engineering.",
+        footerTagline: "Empowering Cambodian developers with practical Full-Stack engineering.", contactUsBtn: "Contact Us", tgCardTitle: "Telegram Contact", tgCardSub: "Scan QR or click below to chat on Telegram", tgOpenBtn: "Open Telegram",
         tracks: { all: "All Tracks", frontend: "Frontend & UI", backend: "Backend & API", database: "Databases", fullstack: "Full-Stack & Security" },
         artCats: { all: "All", frontend: "Frontend", backend: "Backend", database: "Database", security: "Security", devops: "Git & DevOps", fullstack: "Full-Stack" }
       }
@@ -8235,6 +8431,10 @@ function executeMySqlScript(sqlSrc) {
       const mbC = document.getElementById("mbCourses"); if (mbC) mbC.textContent = d.navCourses;
       const mbA = document.getElementById("mbArticles"); if (mbA) mbA.textContent = d.navArticles;
       const mbQ = document.getElementById("mbQuiz"); if (mbQ) mbQ.textContent = d.navQuiz;
+      const tgBtnT = document.getElementById("tgContactBtnTxt"); if (tgBtnT) tgBtnT.textContent = d.contactUsBtn;
+      const tgCardT = document.getElementById("tgQrCardTitle"); if (tgCardT) tgCardT.textContent = d.tgCardTitle;
+      const tgSubT = document.getElementById("tgQrSubTxt"); if (tgSubT) tgSubT.textContent = d.tgCardSub;
+      const tgOpenT = document.getElementById("tgOpenBtnTxt"); if (tgOpenT) tgOpenT.textContent = d.tgOpenBtn;
 
       updateSidebarHeader();
       syncSidebar();
@@ -9230,6 +9430,29 @@ function executeMySqlScript(sqlSrc) {
         activeSection.classList.add("anim-enter");
       }
     });
+
+    // ================= FLOATING TELEGRAM CONTACT QR CONTROLLER =================
+    const TELEGRAM_CONTACT_URL = "https://t.me/lengsopheaktra";
+    (function initTelegramContact() {
+      const wrap = document.getElementById("tgContactWidget");
+      const btn = document.getElementById("tgContactBtn");
+      const qrBox = document.getElementById("tgQrSvgBox");
+      const link = document.getElementById("tgOpenLink");
+      if (!wrap || !btn || !qrBox) return;
+      if (link) link.href = TELEGRAM_CONTACT_URL;
+      qrBox.innerHTML = renderQrSvgString(TELEGRAM_CONTACT_URL);
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const isOpen = wrap.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+      document.addEventListener("click", (ev) => {
+        if (!wrap.contains(ev.target)) {
+          wrap.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
 
     // Initial Boot + Hash Routing support
     syncAppearance();
