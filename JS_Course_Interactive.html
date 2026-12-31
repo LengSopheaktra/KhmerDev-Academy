@@ -2484,6 +2484,79 @@
         font-size: 0.82rem;
       }
     }
+
+    /* ================= v32 COMPACT CONTACT US BUTTON & QR POPOVER ================= */
+    .tg-contact-wrap {
+      right: 18px;
+      bottom: 18px;
+    }
+    .tg-contact-wrap::after {
+      bottom: 34px;
+      width: 204px;
+      height: 16px;
+    }
+    .tg-float-btn {
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      box-shadow: 0 6px 18px rgba(0, 136, 204, 0.30);
+    }
+    .tg-float-ico {
+      width: 15px;
+      height: 15px;
+    }
+    .tg-float-ico svg {
+      width: 14px;
+      height: 14px;
+    }
+    .tg-qr-card {
+      width: 204px;
+      padding: 12px;
+      border-radius: 14px;
+      bottom: calc(100% + 10px);
+    }
+    .tg-qr-top { margin-bottom: 8px; }
+    .tg-qr-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      gap: 5px;
+    }
+    .tg-qr-box {
+      width: 136px;
+      height: 136px;
+      padding: 6px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+    }
+    .tg-qr-sub {
+      font-size: 0.72rem;
+      margin-bottom: 9px;
+    }
+    .tg-open-btn {
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      gap: 5px;
+    }
+    @media (max-width: 960px) {
+      .tg-contact-wrap {
+        right: 12px;
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+      }
+      .tg-float-btn {
+        padding: 6px 11px;
+        font-size: 0.74rem;
+        gap: 5px;
+      }
+      .tg-float-ico {
+        width: 14px;
+        height: 14px;
+      }
+      .tg-float-ico svg {
+        width: 13px;
+        height: 13px;
+      }
+    }
   </style>
 </head>
 <body class="sidebar-closed">
