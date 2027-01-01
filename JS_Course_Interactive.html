@@ -2998,6 +2998,99 @@
       background: rgba(120, 53, 15, 0.28) !important;
       border-left-color: #fbbf24 !important;
     }
+
+    /* ================= v39 CLEAN & EASY LESSON HEADER (Compact Done Pill + Hide Original Video) ================= */
+    .yt-open, #ytBtn {
+      display: none !important;
+    }
+    .art-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .art-badges {
+      gap: 6px;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .art-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    #doneToggle.done-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    #doneToggle.done-btn svg.ico {
+      width: 13px;
+      height: 13px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    #doneToggle.done-btn:hover {
+      border-color: #3b82f6;
+      color: #2563eb;
+      background: rgba(59, 130, 246, 0.08);
+    }
+    [data-theme="dark"] #doneToggle.done-btn:hover {
+      border-color: #60a5fa;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.14);
+    }
+    #doneToggle.done-btn.is-done {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #059669;
+    }
+    #doneToggle.done-btn.is-done svg.ico {
+      opacity: 1;
+    }
+    [data-theme="dark"] #doneToggle.done-btn.is-done {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.40);
+      color: #34d399;
+    }
+    @media (max-width: 640px) {
+      .art-meta {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+      }
+      .art-actions {
+        display: inline-flex !important;
+        width: auto !important;
+        margin-left: auto !important;
+      }
+      #doneToggle.done-btn {
+        min-height: 28px !important;
+        font-size: 0.72rem !important;
+        padding: 4px 9px !important;
+      }
+    }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -3150,8 +3243,7 @@
           <span id="readTimePill" class="pill pill-part"></span>
         </div>
         <div class="art-actions">
-          <a id="ytBtn" href="#" target="_blank" class="yt-open">▶ មើលវីដេអូដើម</a>
-          <button type="button" id="doneToggle" class="done-btn">សម្គាល់ថាចេះហើយ</button>
+          <button type="button" id="doneToggle" class="done-btn" title="សម្គាល់ថាចេះហើយ">សម្គាល់ថាចេះហើយ</button>
         </div>
       </div>
 
@@ -8951,7 +9043,7 @@ function executeMySqlScript(sqlSrc) {
       document.getElementById("artSearchInput").placeholder = d.artSearchPh;
       document.getElementById("readerBackBtn").textContent = d.readerBackBtn;
 
-      document.getElementById("ytBtn").innerHTML = `${DEV_SVGS.play} <span>${escHtml(d.ytWatch)}</span>`;
+      const ytBtnLang = document.getElementById("ytBtn"); if (ytBtnLang) ytBtnLang.style.display = "none";
       const ctaT = document.querySelector(".ltc-title"); if (ctaT) ctaT.textContent = d.quizCtaTitle;
       const ctaS = document.querySelector(".ltc-sub"); if (ctaS) ctaS.textContent = d.quizCtaSub;
       const ctaB = document.getElementById("lessonGoQuizBtn"); if (ctaB) ctaB.textContent = d.quizCtaBtn;
@@ -9585,7 +9677,7 @@ function executeMySqlScript(sqlSrc) {
       const doneBtn = document.getElementById("doneToggle");
       const curDone = !!doneMap[curIdx];
       doneBtn.classList.toggle("is-done", curDone);
-      doneBtn.innerHTML = curDone ? `${DEV_SVGS.check} <span>${escHtml(t("markedDone"))}</span>` : escHtml(t("markDone"));
+      doneBtn.innerHTML = `${DEV_SVGS.check} <span>${escHtml(curDone ? t("markedDone") : t("markDone"))}</span>`;
       const bmMap = state.bookmarks[cKey] || {};
       const bmBtn = document.getElementById("lessonBookmarkBtn");
       const isBm = !!bmMap[curIdx];
@@ -9673,13 +9765,7 @@ function executeMySqlScript(sqlSrc) {
       else { kindPill.className = "pill pill-les"; kindPill.textContent = "មេរៀនទ្រឹស្តី & កូដគំរូ"; }
 
       const ytBtn = document.getElementById("ytBtn");
-      if (p.yt) {
-        ytBtn.style.display = "inline-flex";
-        ytBtn.href = p.yt;
-        ytBtn.innerHTML = `${DEV_SVGS.play} <span>${escHtml(t("ytWatch"))} (${escHtml(p.ts)})</span>`;
-      } else {
-        ytBtn.style.display = "none";
-      }
+      if (ytBtn) ytBtn.style.display = "none";
       const lang = state.uiLang === "en" ? "en" : "km";
       const sbC = document.getElementById("subbarCourse");
       const sbL = document.getElementById("subbarLesson");
