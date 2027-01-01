@@ -2824,6 +2824,180 @@
       margin: 0;
     }
     .cb-wrap .cb-plain + .cb-bar { border-top: 1px solid #21262d; }
+
+    /* ================= v38 CODEKHMERLEARNING /course/node WORKSPACE UI ================= */
+    #sbCourseTitle {
+      color: #1d4ed8;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    [data-theme="dark"] #sbCourseTitle { color: #60a5fa; }
+
+    /* Module Accordion Cards: Indigo-Blue Left Accent Bar + Numbered Circle + Rotating Chevron */
+    .part-group {
+      border: 1px solid var(--border);
+      border-left: 4px solid #3b82f6;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: var(--card);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .part-group:hover {
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
+    [data-theme="dark"] .part-group {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: #334155;
+      border-left-color: #3b82f6;
+    }
+    .part-summary {
+      padding: 11px 12px;
+      gap: 8px;
+      border-radius: 8px;
+    }
+    .part-name {
+      flex: 1 1 auto;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .part-name::before { content: none !important; }
+    .ckl-mod-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .ckl-mod-num {
+      background: rgba(59, 130, 246, 0.20);
+      color: #93c5fd;
+    }
+    .ckl-chev {
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .part-group[open] .ckl-chev {
+      transform: rotate(90deg);
+      color: #2563eb;
+    }
+    [data-theme="dark"] .part-group[open] .ckl-chev { color: #60a5fa; }
+
+    /* Sub-Lesson Rows: Soft Circular Bullet Dot + Slide-Right Hover */
+    .part-items {
+      border-top: 1px solid var(--border);
+      padding: 6px 8px 8px;
+    }
+    .nav-item {
+      border-left: none !important;
+      padding: 7px 10px;
+      border-radius: 8px;
+      gap: 9px;
+      transition: transform 0.18s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+    .ckl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #bfdbfe;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+    [data-theme="dark"] .ckl-dot { background: #334155; }
+    .nav-item:hover {
+      background: rgba(59, 130, 246, 0.07);
+      color: #2563eb;
+      transform: translateX(3px);
+    }
+    [data-theme="dark"] .nav-item:hover {
+      background: rgba(59, 130, 246, 0.12);
+      color: #60a5fa;
+    }
+    .nav-item:hover .ckl-dot {
+      background: #3b82f6;
+      transform: scale(1.2);
+    }
+    .nav-item.done-les .ckl-dot { background: #10b981; }
+    .nav-item.active {
+      background: rgba(37, 99, 235, 0.10) !important;
+      color: #2563eb !important;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .nav-item.active {
+      background: rgba(59, 130, 246, 0.18) !important;
+      color: #60a5fa !important;
+    }
+    .nav-item.active .ckl-dot {
+      background: #2563eb;
+      transform: scale(1.25);
+    }
+    [data-theme="dark"] .nav-item.active .ckl-dot { background: #60a5fa; }
+
+    /* Main Content Article & Section Headings matching /course/node */
+    .md-article {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+    }
+    [data-theme="dark"] .md-article {
+      background: rgba(17, 24, 39, 0.90);
+      border-color: #1f2937;
+    }
+    .art-title {
+      color: #1e40af;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .art-title { color: #60a5fa; }
+    .md-article h3 {
+      color: #2563eb;
+      font-weight: 600;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      font-size: 1.22rem;
+    }
+    [data-theme="dark"] .md-article h3 { color: #60a5fa; }
+
+    /* Accent Border-Left Callout Cards matching /course/node */
+    .md-callout {
+      border-left: 4px solid #2563eb;
+      background: rgba(239, 246, 255, 0.85);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+    }
+    [data-theme="dark"] .md-callout {
+      background: rgba(30, 58, 138, 0.22);
+      border-left-color: #3b82f6;
+    }
+    .co-tip {
+      border-left-color: #16a34a !important;
+      background: rgba(240, 253, 244, 0.92) !important;
+    }
+    [data-theme="dark"] .co-tip {
+      background: rgba(6, 78, 59, 0.28) !important;
+      border-left-color: #34d399 !important;
+    }
+    .co-tip .co-title { color: #166534; }
+    [data-theme="dark"] .co-tip .co-title { color: #6ee7b7; }
+    .co-warning, .co-important {
+      border-left-color: #d97706 !important;
+      background: rgba(255, 251, 235, 0.92) !important;
+    }
+    [data-theme="dark"] .co-warning, [data-theme="dark"] .co-important {
+      background: rgba(120, 53, 15, 0.28) !important;
+      border-left-color: #fbbf24 !important;
+    }
   </style>
 </head>
 <body class="sidebar-closed">
@@ -9439,7 +9613,34 @@ function executeMySqlScript(sqlSrc) {
       const cKey = state.course;
       const cObj = COURSES[cKey];
       updateSidebarHeader();
-      document.getElementById("sbScroll").innerHTML = cObj.sidebar;
+      const sbScroll = document.getElementById("sbScroll");
+      sbScroll.innerHTML = cObj.sidebar;
+      sbScroll.querySelectorAll(".part-group").forEach((grp, gIdx) => {
+        const pname = grp.querySelector(".part-name");
+        const pcnt = grp.querySelector(".part-cnt");
+        if (pname && !grp.querySelector(".ckl-mod-num")) {
+          const numEl = document.createElement("span");
+          numEl.className = "ckl-mod-num";
+          numEl.textContent = String(gIdx + 1);
+          pname.parentNode.insertBefore(numEl, pname);
+        }
+        if (pcnt && !grp.querySelector(".ckl-chev")) {
+          const chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          chev.setAttribute("class", "ckl-chev");
+          chev.setAttribute("viewBox", "0 0 24 24");
+          chev.setAttribute("fill", "none");
+          chev.setAttribute("stroke", "currentColor");
+          chev.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>';
+          pcnt.parentNode.appendChild(chev);
+        }
+      });
+      sbScroll.querySelectorAll(".nav-item").forEach((btn) => {
+        if (!btn.querySelector(".ckl-dot")) {
+          const dot = document.createElement("span");
+          dot.className = "ckl-dot";
+          btn.insertBefore(dot, btn.firstChild);
+        }
+      });
       document.getElementById("searchInput").value = "";
 
 
